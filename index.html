@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paula Gomis | Comprende tus emociones, tu apego y tu forma de relacionarte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300..400&family=DM+Sans:opsz,wght@9..40,400..500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2f2f2;--sand:#ebe8e2;--ink:#2f3d36;--moss:#47705a;--on:#fff;--field:#8a918d;--card:#b4b8b5;--gutter:1.5rem;
+--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#161b18;--sand:#1d2320;--ink:#e6ebe7;--moss:#6c9c7f;--on:#0f1512;--field:#5c6a62;--card:#3a463f;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161b18;--sand:#1d2320;--ink:#e6ebe7;--moss:#6c9c7f;--on:#0f1512;--field:#5c6a62;--card:#3a463f;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.5 var(--sans);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+.wrap{max-width:70rem;margin:0 auto;padding-inline:var(--gutter)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0;text-wrap:balance}
+
+header{border-bottom:1px solid var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:3.9rem;position:relative}
+.logo{font:400 1.2rem/1 var(--serif);letter-spacing:.005em;text-decoration:none;margin-left:1.25rem}
+.menu{background:none;border:0;padding:.6rem;margin-right:-.6rem;color:var(--ink);cursor:pointer;line-height:0}
+nav{display:none;position:absolute;right:var(--gutter);top:100%;z-index:6;flex-direction:column;gap:.15rem;padding:.9rem 1.5rem;background:var(--paper);border:1px solid var(--ink);font-size:1.05rem}
+nav.open{display:flex}
+nav a{text-decoration:none;padding:.4rem 0}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+
+.hero{text-align:center;padding:2.5rem 0 3.9rem}
+h1{font-size:clamp(2.4rem,9.5vw,5.25rem);line-height:1.08;letter-spacing:-.005em}
+.sub{font-size:clamp(.95rem,2.4vw,1.25rem);letter-spacing:.01em;margin:1rem auto 0;max-width:34rem;text-wrap:balance}
+.intro{font-size:.95rem;line-height:1.5;max-width:36rem;margin:3rem auto 1rem;text-wrap:pretty}
+.pill{display:inline-block;border:1.5px solid var(--moss);color:var(--moss);border-radius:999px;padding:.6rem 1.9rem;font-size:1.05rem;text-decoration:none;transition:background .2s,color .2s}
+.pill:hover{background:var(--moss);color:var(--on)}
+
+.photos{display:grid;gap:1.5rem}
+.photos img,.about img,.split img{width:100%;height:auto}
+.photos img{aspect-ratio:1039/850;object-fit:cover}
+
+section{padding-block:clamp(4rem,10vw,7rem) 0}
+section:last-of-type{padding-bottom:clamp(4rem,10vw,7rem)}
+.band{background:var(--sand);padding-bottom:clamp(4rem,10vw,7rem);margin-top:clamp(4rem,10vw,7rem)}
+h2{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;margin-bottom:2rem}
+.lead{font:300 clamp(1.25rem,2.2vw,1.8rem)/1.3 var(--serif);margin:0 0 1.25rem;text-wrap:pretty}
+.label{font-size:1.05rem;margin:0 0 1.25rem 1.25rem}
+
+.about{display:grid;grid-template-areas:"label" "pic" "text";gap:0}
+.about .label{grid-area:label;margin-bottom:1.35rem}
+.about img{grid-area:pic;aspect-ratio:1039/965;object-fit:cover;margin-bottom:1.35rem}
+.about .txt{grid-area:text}
+
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:2.5rem 1.5rem;border-bottom:1px solid var(--ink)}
+.list li:last-child{border-bottom:0}
+.list h3{font-size:clamp(1.4rem,3.4vw,1.9rem);line-height:1.2;margin-bottom:1rem}
+.list p{margin:0;max-width:34rem;text-wrap:pretty}
+.split{display:grid;gap:1.75rem}
+.split img{aspect-ratio:1039/607;object-fit:cover}
+.split .list li:first-child{padding-top:.5rem}
+#como-trabajo .list li:first-child{padding-top:.5rem}
+.band h2,#como-trabajo h2{padding-inline:0}
+.band h2{padding-inline:1.5rem}
+
+.contact{display:grid;gap:2.75rem}
+.contact .label{margin-left:0}
+form{display:grid;border:1px solid var(--card);border-radius:2.25rem;padding:1.6rem 1.5rem 1.75rem}
+label{display:grid;gap:.5rem;margin-bottom:1.1rem}
+input,textarea{font:400 1rem var(--sans);color:var(--ink);background:transparent;border:1px solid var(--field);border-radius:999px;padding:.5rem 1.1rem;height:2.6rem;width:100%}
+textarea{height:5.6rem;border-radius:1.5rem;padding-top:.7rem;resize:vertical}
+.send{background:var(--moss);color:var(--on);border:0;border-radius:999px;height:2.6rem;font:400 1.05rem var(--sans);cursor:pointer;margin-top:.3rem}
+.send:hover{filter:brightness(1.1)}
+.note{margin:.9rem 0 0;font-size:.9rem}
+.note:empty{display:none}
+
+footer{padding:3.5rem 0 5.5rem;font-size:.9rem}
+.fab{position:fixed;right:var(--gutter);bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));z-index:5;width:8.8rem;background:var(--moss);color:var(--on);border-radius:999px;padding:.55rem 1rem;text-align:center;text-decoration:none;font-size:1.02rem;line-height:1.2;transition:opacity .25s,visibility .25s}
+.fab.off{opacity:0;visibility:hidden}
+
+@media (min-width:50rem){
+:root{--gutter:3rem}
+.menu{display:none}
+nav{display:flex;position:static;flex-direction:row;gap:2.5rem;padding:0;border:0;background:none;font-size:1rem}
+.logo{margin-left:0}
+.hero{padding:5rem 0 4.5rem}
+.sub{margin-top:1.25rem}
+.intro{font-size:1.05rem;margin-top:3.25rem}
+.photos{grid-template-columns:repeat(3,1fr)}
+.about{grid-template-columns:.9fr 1.1fr;grid-template-areas:"pic label" "pic text";grid-template-rows:auto 1fr;column-gap:4rem;align-items:start}
+.about .label{margin-left:0}
+.about img{margin:0}
+.split{grid-template-columns:.9fr 1.1fr;column-gap:4rem;align-items:start}
+.split img{position:sticky;top:2rem}
+.list li{padding-inline:0}
+.band h2{padding-inline:0}
+.contact{grid-template-columns:1fr 1fr;column-gap:4rem;align-items:start}
+.contact .label{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.fab{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#inicio">Paula Gomis</a>
+<button class="menu" id="mb" aria-expanded="false" aria-controls="nv" aria-label="Menú"><svg width="33" height="21" viewBox="0 0 33 21" aria-hidden="true"><path d="M0 2H33M0 19H33" stroke="currentColor" stroke-width="2"/></svg></button>
+<nav id="nv" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#como-trabajo">Cómo trabajo</a><a href="#acompanamiento">Mi acompañamiento</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+
+<main>
+<div class="wrap" id="inicio">
+<div class="hero">
+<h1>Paula Gomis</h1>
+<p class="sub">Comprende tus emociones, tu apego y tu forma de relacionarte</p>
+<p class="intro">Un espacio para mirar hacia dentro y descubrir qué parte de ti sigue sosteniendo las situaciones y las relaciones que hoy te generan malestar, en lugar de repetir la misma historia una y otra vez.</p>
+<a class="pill" href="#contacto">Escríbeme</a>
+</div>
+<div class="photos">
+<img src="img/bosque.jpg" alt="Sendero de un bosque con la luz del sol entre los árboles" width="1000" height="818">
+<img src="img/sillones.jpg" alt="Dos sillones frente a una ventana con vistas a la montaña" width="760" height="620">
+<img src="img/planta.jpg" alt="Planta, taza y cuaderno abierto sobre una mesa de madera" width="760" height="603">
+</div>
+</div>
+
+<section id="sobre-mi"><div class="wrap">
+<h2>Sobre mí</h2>
+<div class="about">
+<p class="label">Mi enfoque</p>
+<img src="img/personas.jpg" alt="Dos personas riendo juntas en la playa" width="760" height="705">
+<div class="txt">
+<p class="lead">Mi camino empezó con mis propias experiencias en las relaciones. Sentía un malestar que no sabía explicar, y aun así tenía claro que tenía que existir otra forma de habitarlas: más tranquila y más sana para mí.</p>
+<p class="lead">Esa búsqueda me llevó a mirar hacia dentro, a formarme en Bioneuroemoción y a profundizar en los estilos de apego y el trauma. Hoy acompaño a otras personas a hacer ese mismo recorrido, desde la escucha, el compromiso con el cambio y el respeto por la historia única de cada persona.</p>
+</div>
+</div>
+</div></section>
+
+<section id="como-trabajo"><div class="wrap">
+<h2>Cómo trabajo</h2>
+<ul class="list">
+<li><h3>1. Sesión inicial</h3><p>Nos conocemos, me cuentas qué te trae y valoramos juntas si puedo acompañarte. Si lo que necesitas es el apoyo de un psicólogo, te lo diré con total sinceridad y te orientaré.</p></li>
+<li><h3>2. Definimos tu proceso</h3><p>Cada persona es distinta, así que no hay un programa cerrado. Acordamos los temas que quieres trabajar y cuántas sesiones necesitamos.</p></li>
+<li><h3>3. Acompañamiento individual</h3><p>Sesiones personalizadas para ir al fondo de lo que te está bloqueando, desde el compromiso con tu propio cambio y la apertura a mirar las cosas de otra manera.</p></li>
+</ul>
+</div></section>
+
+<section id="acompanamiento" class="band"><div class="wrap">
+<h2>Mi acompañamiento</h2>
+<div class="split">
+<img src="img/grupo.jpg" alt="Personas sentadas en círculo conversando" width="760" height="441">
+<ul class="list">
+<li><h3>01. Autoconocimiento</h3><p>Un espacio para explorar tu historia personal, reconocer patrones aprendidos y comprender cómo influyen en tu presente.</p></li>
+<li><h3>02. Relaciones y vínculos</h3><p>Explora tu manera de relacionarte, tus necesidades emocionales y los patrones que se repiten en tus relaciones.</p></li>
+<li><h3>03. Creencias y patrones emocionales</h3><p>Identifica creencias que pueden estar condicionando tus decisiones y descubre nuevas perspectivas desde las que observarlas.</p></li>
+<li><h3>04. Desarrollo personal</h3><p>Un acompañamiento orientado a la reflexión, la toma de conciencia y el desarrollo de recursos personales.</p></li>
+</ul>
+</div>
+</div></section>
+
+<section id="contacto"><div class="wrap">
+<h2>Contacto</h2>
+<div class="contact">
+<form id="f">
+<label>Nombre *<input name="nombre" required autocomplete="name"></label>
+<label>Email *<input name="email" type="email" required autocomplete="email"></label>
+<label>Mensaje<textarea name="mensaje"></textarea></label>
+<button class="send" type="submit">Enviar</button>
+<p class="note" id="msg" role="status"></p>
+</form>
+<div>
+<p class="label">¿Hablamos?</p>
+<p class="lead">Si quieres conocer mejor mi forma de acompañarte o te gustaría agendar una sesión, escríbeme. Estaré encantada de escucharte y orientarte personalmente.</p>
+</div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© Paula Gomis</div></footer>
+<a class="fab" href="#sobre-mi">Conoce mi enfoque</a>
+<script>
+var mb=document.getElementById('mb'),nv=document.getElementById('nv');
+mb.addEventListener('click',function(){var o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nv.addEventListener('click',function(){nv.classList.remove('open');mb.setAttribute('aria-expanded','false')});
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(e.target);
+  var body='Nombre: '+d.get('nombre')+'\nEmail: '+d.get('email')+'\n\n'+d.get('mensaje');
+  location.href='mailto:Pgpaulagomis@gmail.com?subject='+encodeURIComponent('Contacto desde la web')+'&body='+encodeURIComponent(body);
+  document.getElementById('msg').textContent='Se abrirá tu aplicación de correo para enviar el mensaje.';
+});
+var fab=document.querySelector('.fab'),seen=new Set();
+if('IntersectionObserver' in window){var fo=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target.id):seen.delete(e.target.id)});fab.classList.toggle('off',seen.size>0)});
+['sobre-mi','contacto'].forEach(function(id){fo.observe(document.getElementById(id))})}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+</script>
+</body>
+</html>
