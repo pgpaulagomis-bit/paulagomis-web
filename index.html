@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Paula Gomis | Descubre la historia que hay detrás de lo que te hace sufrir</title>
+<title>Paula Gomis | Descubre la historia que hay detrás de la historia que te cuentas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300..400&family=DM+Sans:opsz,wght@9..40,400..500&display=swap" rel="stylesheet">
@@ -101,11 +101,11 @@ nav{display:flex;position:static;flex-direction:row;gap:2.5rem;padding:0;border:
 .contact .label{margin-left:0}
 }
 
-.sunset{margin-top:clamp(4rem,10vw,7rem)}
-.sunset img{display:block;width:100%;height:auto}
 .quote{position:relative;margin-top:clamp(4rem,10vw,7rem);min-height:22rem;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;isolation:isolate}
 .quote img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.quote::before{content:"";position:absolute;inset:0;background:rgba(24,38,30,.52);z-index:-1}
+.quote::before{content:"";position:absolute;inset:0;background:rgba(24,38,30,.38);z-index:-1}
+.quote img{object-position:center 70%}
+.hero .sub{margin-bottom:2.25rem}
 .quote p{font:300 clamp(1.7rem,5vw,3.2rem)/1.2 var(--serif);max-width:34rem;margin:0;padding:4rem var(--gutter);text-wrap:balance}
 .method-intro{font:300 clamp(1.25rem,2.2vw,1.7rem)/1.35 var(--serif);max-width:38rem;margin:0 0 2.5rem;text-wrap:pretty}
 .pillars{display:grid;gap:0;margin:0;padding:0;list-style:none}
@@ -152,8 +152,7 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 <div class="wrap" id="inicio">
 <div class="hero">
 <h1>Paula Gomis</h1>
-<p class="sub">Descubre la historia que hay detrás de lo que te hace sufrir</p>
-<p class="intro" style="text-wrap:balance">Partimos de una situación que hoy te genera malestar, para entender lo que hay detrás y dejar de repetir la misma historia.</p>
+<p class="sub">Descubre la historia que hay detrás de la historia que te cuentas</p>
 <a class="pill" href="#contacto">Escríbeme</a>
 </div>
 <div class="photos">
@@ -175,7 +174,7 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 </div>
 </div></section>
 
-<div class="sunset"><img src="img/atardecer.jpg" alt="Atardecer sobre montañas" width="1774" height="887" loading="lazy"></div>
+<div class="quote"><img src="img/atardecer.jpg" alt="" width="1774" height="887" loading="lazy"><p>Mirar hacia dentro para dejar de repetir la misma historia</p></div>
 
 <section id="metodologia"><div class="wrap">
 <h2>Mi metodología</h2>
