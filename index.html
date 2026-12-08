@@ -106,12 +106,6 @@ nav{display:flex;position:static;flex-direction:row;gap:2.5rem;padding:0;border:
 .quote::before{content:"";position:absolute;inset:0;background:rgba(24,38,30,.38);z-index:-1}
 .quote img{object-position:center 70%}
 .hero .sub{margin-bottom:2.25rem}
-.met{display:grid;gap:2rem;grid-template-areas:"intro" "img" "list" "note"}
-.met .method-intro{grid-area:intro;margin:0;padding-inline:1.5rem}
-.met>img{grid-area:img;display:block;width:100%;height:auto;aspect-ratio:1039/607;object-fit:cover}
-.met .list{grid-area:list}
-.met .list li:first-child{padding-top:.5rem}
-.met .note2{grid-area:note;margin:0;padding-inline:1.5rem}
 .quote p{font:300 clamp(1.7rem,5vw,3.2rem)/1.2 var(--serif);max-width:34rem;margin:0;padding:4rem var(--gutter);text-wrap:balance}
 .method-intro{font:300 clamp(1.25rem,2.2vw,1.7rem)/1.35 var(--serif);max-width:38rem;margin:0 0 2.5rem;text-wrap:pretty}
 .pillars{display:grid;gap:0;margin:0;padding:0;list-style:none}
@@ -142,10 +136,6 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 .method>div:first-child{position:sticky;top:2rem}
 .aside.note2{margin-bottom:0}
 .method-intro{margin-bottom:0}
-.met{grid-template-columns:.9fr 1.1fr;column-gap:4rem;row-gap:2rem;grid-template-areas:"intro list" "img list" "note list";grid-template-rows:auto auto 1fr}
-.met .method-intro,.met .note2{padding-inline:0}
-.met .list{align-self:start}
-.met .note2{align-self:end}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.fab{display:none}}
@@ -186,18 +176,19 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 
 <div class="quote"><img src="img/atardecer.jpg" alt="" width="1774" height="887" loading="lazy"><p>Mirar hacia dentro para dejar de repetir la misma historia</p></div>
 
-<section id="metodologia" class="band"><div class="wrap">
+<section id="metodologia"><div class="wrap">
 <h2>Mi metodología</h2>
-<div class="met">
+<div class="method">
+<div>
 <p class="method-intro">Mi metodología se basa en el compromiso con el cambio. Para volver a tu esencia, necesitamos desaprender lo aprendido y revisar las creencias que se instauraron en ti.</p>
-<img src="img/grupo.jpg" alt="Personas sentadas en círculo conversando" width="760" height="441">
+<p class="aside note2">Es un acompañamiento de autoconocimiento y gestión emocional. No sustituye la atención de un profesional de la psicología.</p>
+</div>
 <ul class="list">
 <li><h3>Compromiso con el cambio</h3><p>Es la base de todo el proceso: querer cambiar y estar dispuesto a dejar de sostener lo que te hace sufrir.</p></li>
 <li><h3>Desaprender lo aprendido</h3><p>Desde mi formación en Bioneuroemoción, revisamos las creencias instauradas y los patrones que te condicionan hoy.</p></li>
 <li><h3>Hacer consciente lo inconsciente</h3><p>Detrás de la historia que te cuentas hay otra que no ves. La sacamos a la luz para que puedas elegir cómo seguir.</p></li>
 <li><h3>Volver a tu esencia</h3><p>Al soltar la historia que ya no te sirve, vas reconectando contigo y con tu forma de vivir y de vincularte.</p></li>
 </ul>
-<p class="aside note2">Es un acompañamiento de autoconocimiento y gestión emocional. No sustituye la atención de un profesional de la psicología.</p>
 </div>
 </div></section>
 
@@ -210,12 +201,10 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 </ul>
 </div></section>
 
-<section id="acompanamiento"><div class="wrap">
+<section id="acompanamiento" class="band"><div class="wrap">
 <h2>En qué te acompaño</h2>
-<div class="method">
-<div>
-<p class="method-intro">Puedes venir con una situación concreta que hoy te pesa, con una relación que se repite o con algo que no terminas de entender.</p>
-</div>
+<div class="split">
+<img src="img/grupo.jpg" alt="Personas sentadas en círculo conversando" width="760" height="441">
 <ul class="pillars">
 <li><h3>Tu forma de relacionarte</h3><p>En pareja, en familia o con amistades: qué se repite en tus vínculos y qué hay detrás.</p></li>
 <li><h3>Situaciones que te generan malestar</h3><p>Algo concreto de tu vida que hoy te pesa. Es el punto de partida para ir al fondo.</p></li>
