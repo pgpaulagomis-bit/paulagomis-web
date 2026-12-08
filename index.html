@@ -120,6 +120,10 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font:300 1.8rem/1 var(--sans);color:var(--moss);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
+.test-grid{display:grid;gap:1.75rem;align-items:center}
+.test-grid img{width:100%;height:auto;aspect-ratio:760/620;object-fit:cover}
+.test-note{margin:0 0 2rem;max-width:30rem}
+@media (min-width:50rem){.test-grid{grid-template-columns:.9fr 1.1fr;column-gap:4rem}}
 .mail{margin:1.5rem 0 0;font-size:1rem}
 .mail a{color:var(--moss);text-underline-offset:4px}
 .foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:baseline}
@@ -139,7 +143,7 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 <header><div class="wrap bar">
 <a class="logo" href="#inicio">Paula Gomis</a>
 <button class="menu" id="mb" aria-expanded="false" aria-controls="nv" aria-label="Menú"><svg width="33" height="21" viewBox="0 0 33 21" aria-hidden="true"><path d="M0 2H33M0 19H33" stroke="currentColor" stroke-width="2"/></svg></button>
-<nav id="nv" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#metodologia">Metodología</a><a href="#como-trabajo">Cómo trabajo</a><a href="#acompanamiento">Mi acompañamiento</a><a href="#contacto">Contacto</a></nav>
+<nav id="nv" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#metodologia">Metodología</a><a href="#como-trabajo">Cómo trabajo</a><a href="#acompanamiento">Mi acompañamiento</a><a href="test/">Test</a><a href="#contacto">Contacto</a></nav>
 </div></header>
 
 <main>
@@ -210,6 +214,18 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 </div>
 </div></section>
 
+<section id="test"><div class="wrap">
+<div class="test-grid">
+<img src="img/sillones.jpg" alt="Dos sillones frente a una ventana con vistas a la montaña" width="760" height="620" loading="lazy">
+<div>
+<h2>¿Cómo te relacionas?</h2>
+<p class="lead">Un pequeño espacio de reflexión sobre tu forma de vincularte con las personas que te importan.</p>
+<p class="test-note">Son 15 preguntas, no hay respuestas buenas ni malas, y tus respuestas no se guardan en ningún sitio.</p>
+<a class="pill" href="test/">Hacer el test</a>
+</div>
+</div>
+</div></section>
+
 <section id="preguntas"><div class="wrap">
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
@@ -239,7 +255,7 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 </div></section>
 </main>
 
-<footer><div class="wrap foot"><span>© Paula Gomis · <a href="mailto:info@paulagomis.com">info@paulagomis.com</a></span><nav aria-label="Pie"><a href="#inicio">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#metodologia">Metodología</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav></div></footer>
+<footer><div class="wrap foot"><span>© Paula Gomis · <a href="mailto:info@paulagomis.com">info@paulagomis.com</a></span><nav aria-label="Pie"><a href="#inicio">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#metodologia">Metodología</a><a href="#preguntas">Preguntas</a><a href="test/">Test</a><a href="#contacto">Contacto</a></nav></div></footer>
 <a class="fab" href="#sobre-mi">Conoce mi enfoque</a>
 <script>
 var mb=document.getElementById('mb'),nv=document.getElementById('nv');

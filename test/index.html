@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Cómo te relacionas? | Paula Gomis</title>
+<meta name="description" content="Un pequeño test de 15 preguntas para reflexionar sobre tu forma de vincularte con los demás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Source+Serif+4:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f2f2;--fg:#2f3d36;--muted:#4b5a52;--accent:#4a7259;--mist:#ebe8e2;--line:#cdd3ce;--on:#ffffff;--field:#8a918d;
+--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171c19;--fg:#e6ebe7;--muted:#aab6ae;--accent:#6c9c7f;--mist:#1e2420;--line:#34443b;--on:#0f1512;--field:#5c6a62;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171c19;--fg:#e6ebe7;--muted:#aab6ae;--accent:#6c9c7f;--mist:#1e2420;--line:#34443b;--on:#0f1512;--field:#5c6a62;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.65 var(--sans)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.top{border-bottom:1.5px solid var(--fg)}
+.top .in{max-width:44rem;margin:0 auto;padding:1.2rem clamp(2rem,8vw,4rem)}
+.brand{font:300 1.6rem/1 var(--serif);text-decoration:none;display:inline-block;color:var(--fg)}
+.brand svg{display:block;width:100%;height:8px;margin-top:3px;opacity:.5}
+.wrap{max-width:44rem;margin:0 auto;padding:2.5rem clamp(2rem,8vw,4rem) 4rem}
+h1{font:300 clamp(2.2rem,7vw,3.25rem)/1.1 var(--serif);margin:0 0 1rem;text-align:center}
+h1::after{content:"";display:block;width:3rem;height:2px;background:var(--accent);margin:1rem auto 0}
+h2{font:300 clamp(1.5rem,4.5vw,2rem)/1.3 var(--serif);margin:0 0 1.5rem}
+.art{display:block;width:min(100%,32rem);height:auto;margin:0 auto 2rem;border-radius:1.25rem;box-shadow:0 18px 40px -22px rgba(30,45,38,.45)}
+#intro{text-align:center}
+#intro p{max-width:34rem;margin-left:auto;margin-right:auto}
+p{margin:0 0 1.25rem}
+.muted{color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:var(--on);padding:.9rem 2.2rem;border-radius:999px;border:0;font:500 1.1rem var(--sans);cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.bar{height:.4rem;background:var(--line);border-radius:1rem;margin:0 0 2rem;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.opt{display:block;width:100%;text-align:left;background:transparent;color:var(--fg);border:1.5px solid var(--field);border-radius:1.5rem;padding:1rem 1.3rem;margin:0 0 .75rem;font:400 1rem/1.5 var(--sans);cursor:pointer;transition:background .2s,border-color .2s}
+.opt:hover{border-color:var(--accent);background:var(--mist)}
+.count{font-size:.9rem;color:var(--muted);margin:0 0 .5rem}
+.res{display:grid;gap:.9rem;margin:0 0 2rem}
+.res div{display:grid;gap:.3rem}
+.res .t{display:flex;justify-content:space-between;font-weight:600}
+.res .b{height:.55rem;background:var(--line);border-radius:1rem;overflow:hidden}
+.res .b i{display:block;height:100%;background:var(--accent);border-radius:1rem}
+.note{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1.25rem;margin-top:2rem}
+.actions{display:flex;gap:.75rem;flex-wrap:wrap}
+[hidden]{display:none!important}
+section{animation:fi .5s ease}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}section{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="../">Paula Gomis</a></div></header>
+<main class="wrap">
+
+<section id="intro">
+<img class="art" src="../img/sillones.jpg" alt="Dos sillones frente a una ventana con vistas a la montaña" width="760" height="620">
+<h1>¿Cómo te relacionas?</h1>
+<p>Un pequeño espacio de reflexión sobre tu forma de vincularte con las personas que te importan. Son 15 preguntas y no hay respuestas buenas ni malas: elige la que se parezca más a ti, no a cómo te gustaría ser.</p>
+<p class="muted">Tus respuestas no se guardan ni se envían a ningún sitio.</p>
+<button class="btn" id="start" type="button">Empezar</button>
+</section>
+
+<section id="quiz" hidden>
+<div class="bar" aria-hidden="true"><span id="prog"></span></div>
+<p class="count" id="count"></p>
+<h2 id="q" tabindex="-1"></h2>
+<div id="opts"></div>
+</section>
+
+<section id="result" hidden>
+<img class="art" src="../img/planta.jpg" alt="Planta, taza y cuaderno abierto sobre una mesa de madera" width="760" height="603">
+<h1 id="rt"></h1>
+<p id="rd"></p>
+<div class="res" id="bars"></div>
+<p id="rx"></p>
+<div class="actions">
+<a class="btn" id="mail" href="#">Escríbeme</a>
+<button class="btn ghost" id="again" type="button">Volver a empezar</button>
+</div>
+<p class="note">Esta herramienta es solo una invitación a reflexionar. No es un diagnóstico ni sustituye la ayuda de un profesional de la psicología. Las tendencias pueden cambiar con el tiempo y según la relación.</p>
+</section>
+</main>
+
+<script>
+var Q=[
+{q:"Cuando alguien que te importa tarda en responder a un mensaje…",a:"Me cuesta concentrarme y le doy vueltas a qué habrá pasado.",b:"Casi ni lo noto: prefiero no depender de eso.",c:"Pienso que estará ocupado y sigo con mi día."},
+{q:"Cuando una relación se vuelve más cercana…",a:"Quiero aún más cercanía y me da miedo que se aleje.",b:"Me entran ganas de poner distancia o de tener más espacio.",c:"Me siento a gusto y puedo disfrutarlo."},
+{q:"Cuando hay un conflicto…",a:"Necesito resolverlo ya, aunque ceda más de lo que quiero.",b:"Me cierro o me alejo hasta que se me pasa.",c:"Puedo hablarlo con calma y escuchar a la otra persona."},
+{q:"Pedir apoyo emocional…",a:"Lo pido mucho, pero luego dudo de si molesto.",b:"Prefiero apañármelas por mi cuenta.",c:"Lo pido cuando lo necesito y también lo ofrezco."},
+{q:"Si la otra persona necesita tiempo para sí misma…",a:"Me preocupa que signifique que ya no le importo.",b:"Me parece perfecto; incluso me alivia.",c:"Lo entiendo como algo normal."},
+{q:"Con mis propias necesidades en una relación…",a:"Me cuesta expresarlas por miedo a que se aleje, aunque las siento muy fuertes.",b:"Suelo decirme que no necesito mucho de nadie.",c:"Puedo expresarlas con bastante naturalidad."},
+{q:"Cuando mis gustos o mis planes chocan con los de la otra persona…",a:"Suelo ceder y adaptarme, hasta el punto de no saber bien qué quiero yo.",b:"Hago lo mío y cuento poco con la otra persona.",c:"Lo hablamos y buscamos algo que funcione para las dos partes."},
+{q:"Cuando no estoy en pareja y no hay nadie especial en mi vida, me pregunto quién soy y…",a:"Me cuesta reconocerme: siento que mi valor depende de que alguien me elija.",b:"Me siento a gusto, aunque me cuesta imaginarme abriéndome a alguien.",c:"Me reconozco y estoy bien conmigo, y también abierta a conocer a alguien."},
+{q:"Cuando estoy con alguien en una relación, comparado con cómo soy con mi familia, mis amigos o a solas…",a:"Me adapto tanto que siento que no soy yo del todo, como si me pusiera una máscara para agradar.",b:"Soy yo en lo cotidiano, pero guardo lo más profundo y me cuesta enseñarlo.",c:"Soy yo misma o yo mismo, con la misma libertad que en el resto de mi vida."},
+{q:"Cuando alguien cercano tiene un mal día…",a:"Me lo tomo como algo mío y me cuesta separarme de su estado.",b:"Me alejo, porque no sé qué hacer con sus emociones.",c:"Puedo acompañarle sin perderme a mí."},
+{q:"Si pienso en lo que más me inquieta del amor…",a:"Que me dejen o me abandonen.",b:"Perder mi libertad o mi espacio.",c:"Nada en concreto me bloquea; lo vivo con sus altibajos."},
+{q:"Cuando una relación termina o se enfría…",a:"Me cuesta mucho soltar y pienso en ello durante mucho tiempo.",b:"Paso página rápido y evito hablar de lo que sentí.",c:"Me duele, pero con el tiempo logro procesarlo."},
+{q:"En el fondo, creo que en las relaciones…",a:"Tengo que esforzarme mucho para que me quieran.",b:"Es mejor no depender demasiado de nadie.",c:"Puedo confiar y ser yo misma o yo mismo."},
+{q:"Cuando alguien me muestra mucho afecto…",a:"Me encanta, pero dudo de que dure.",b:"Me agobia un poco.",c:"Lo disfruto y lo devuelvo."},
+{q:"Si noto que una relación no me hace bien…",a:"Me quedo esperando que cambie, por miedo a estar sin esa persona.",b:"Me voy rápido sin mirar demasiado qué pasó.",c:"Lo hablo y, si nada cambia, tomo una decisión."}
+];
+var R={
+a:{t:"Tiendes a buscar mucha cercanía",d:"Tus respuestas apuntan a que, en los vínculos, das mucho valor a la cercanía y a la seguridad, y que la distancia o la incertidumbre te inquietan con facilidad. No es un defecto: suele ser una forma aprendida de cuidar lo que te importa.",x:"Mirar hacia dentro puede ayudarte a descubrir qué parte de ti sigue sosteniendo esa inquietud y a relacionarte desde un lugar más tranquilo."},
+b:{t:"Tiendes a cuidar tu espacio",d:"Tus respuestas apuntan a que valoras mucho tu independencia y a que la cercanía intensa puede resultarte incómoda. No es frialdad: muchas veces es una manera de protegerte que aprendiste hace tiempo.",x:"Mirar hacia dentro puede ayudarte a entender qué te lleva a poner distancia y a elegir cuándo quieres acercarte."},
+c:{t:"Tiendes a sentirte segura o seguro",d:"Tus respuestas apuntan a que, en general, te sientes cómoda con la cercanía y también con el espacio, y que puedes hablar de lo que necesitas. Eso no significa que no haya dificultades: solo que cuentas con buenos recursos.",x:"Aun así, siempre hay patrones que merece la pena conocer mejor, sobre todo en relaciones concretas."},
+m:{t:"Tus respuestas están muy repartidas",d:"No hay una única tendencia clara: puede que te muevas entre querer cercanía y necesitar espacio, o que cambies según la relación o el momento. Es más común de lo que parece.",x:"Mirar hacia dentro puede ayudarte a entender qué activa cada una de esas partes de ti."}
+};
+var N={a:"Busco cercanía",b:"Cuido mi espacio",c:"Me siento segura o seguro"};
+var ORD=[["c","a","b"],["b","c","a"],["a","b","c"]];
+var i=0,S;
+function $(id){return document.getElementById(id)}
+function show(id){["intro","quiz","result"].forEach(function(s){$(s).hidden=(s!==id)})}
+function ask(){
+  var x=Q[i];
+  $("prog").style.width=(i/Q.length*100)+"%";
+  $("count").textContent="Pregunta "+(i+1)+" de "+Q.length;
+  $("q").textContent=x.q;
+  var box=$("opts");box.innerHTML="";
+  ORD[i%3].forEach(function(k){
+    var b=document.createElement("button");
+    b.type="button";b.className="opt";b.textContent=x[k];
+    b.onclick=function(){S[k]++;i++;if(i<Q.length){ask()}else{finish()}};
+    box.appendChild(b);
+  });
+  $("q").focus();
+}
+function finish(){
+  var ks=["a","b","c"].sort(function(p,q){return S[q]-S[p]});
+  var key=(S[ks[0]]===S[ks[1]])?"m":ks[0];
+  var r=R[key];
+  $("rt").textContent=r.t;$("rd").textContent=r.d;$("rx").textContent=r.x;
+  var bars=$("bars");bars.innerHTML="";
+  ["a","b","c"].forEach(function(k){
+    var pct=Math.round(S[k]/Q.length*100);
+    var d=document.createElement("div");
+    d.innerHTML='<div class="t"><span>'+N[k]+'</span><span>'+pct+'%</span></div><div class="b"><i style="width:'+pct+'%"></i></div>';
+    bars.appendChild(d);
+  });
+  $("mail").href="mailto:info@paulagomis.com?subject="+encodeURIComponent("Quiero profundizar tras la reflexión sobre cómo me relaciono");
+  show("result");window.scrollTo(0,0);
+}
+function begin(){i=0;S={a:0,b:0,c:0};show("quiz");ask()}
+$("start").onclick=begin;
+$("again").onclick=begin;
+</script>
+</body>
+</html>
