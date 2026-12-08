@@ -120,6 +120,8 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font:300 1.8rem/1 var(--sans);color:var(--moss);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
+.mail{margin:1.5rem 0 0;font-size:1rem}
+.mail a{color:var(--moss);text-underline-offset:4px}
 .foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:baseline}
 .foot nav{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;gap:.5rem 1.5rem;padding:0;border:0;background:none;font-size:.9rem}
 @media (min-width:50rem){
@@ -231,12 +233,13 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 <div>
 <p class="label">¿Hablamos?</p>
 <p class="lead">Si quieres conocer mejor mi forma de acompañarte o te gustaría agendar una sesión, escríbeme. Estaré encantada de escucharte y orientarte personalmente.</p>
+<p class="mail">También puedes escribirme a <a href="mailto:info@paulagomis.com">info@paulagomis.com</a></p>
 </div>
 </div>
 </div></section>
 </main>
 
-<footer><div class="wrap foot"><span>© Paula Gomis</span><nav aria-label="Pie"><a href="#inicio">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#metodologia">Metodología</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav></div></footer>
+<footer><div class="wrap foot"><span>© Paula Gomis · <a href="mailto:info@paulagomis.com">info@paulagomis.com</a></span><nav aria-label="Pie"><a href="#inicio">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#metodologia">Metodología</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav></div></footer>
 <a class="fab" href="#sobre-mi">Conoce mi enfoque</a>
 <script>
 var mb=document.getElementById('mb'),nv=document.getElementById('nv');
@@ -246,7 +249,7 @@ document.getElementById('f').addEventListener('submit',function(e){
   e.preventDefault();
   var d=new FormData(e.target);
   var body='Nombre: '+d.get('nombre')+'\nEmail: '+d.get('email')+'\n\n'+d.get('mensaje');
-  location.href='mailto:Pgpaulagomis@gmail.com?subject='+encodeURIComponent('Contacto desde la web')+'&body='+encodeURIComponent(body);
+  location.href='mailto:info@paulagomis.com?subject='+encodeURIComponent('Contacto desde la web')+'&body='+encodeURIComponent(body);
   document.getElementById('msg').textContent='Se abrirá tu aplicación de correo para enviar el mensaje.';
 });
 var fab=document.querySelector('.fab'),seen=new Set();
