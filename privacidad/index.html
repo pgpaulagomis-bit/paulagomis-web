@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Política de privacidad | Paula Gomis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300..400&family=DM+Sans:opsz,wght@9..40,400..500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2f2f2;--sand:#ebe8e2;--ink:#2f3d36;--moss:#47705a;--on:#fff;--field:#8a918d;--card:#b4b8b5;--gutter:1.5rem;
+--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#161b18;--sand:#1d2320;--ink:#e6ebe7;--moss:#6c9c7f;--on:#0f1512;--field:#5c6a62;--card:#3a463f;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161b18;--sand:#1d2320;--ink:#e6ebe7;--moss:#6c9c7f;--on:#0f1512;--field:#5c6a62;--card:#3a463f;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.5 var(--sans);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+.wrap{max-width:70rem;margin:0 auto;padding-inline:var(--gutter)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0;text-wrap:balance}
+
+header{border-bottom:1px solid var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:3.9rem;position:relative}
+.logo{font:400 1.2rem/1 var(--serif);letter-spacing:.005em;text-decoration:none;margin-left:1.25rem}
+.menu{background:none;border:0;padding:.6rem;margin-right:-.6rem;color:var(--ink);cursor:pointer;line-height:0}
+nav{display:none;position:absolute;right:var(--gutter);top:100%;z-index:6;flex-direction:column;gap:.15rem;padding:.9rem 1.5rem;background:var(--paper);border:1px solid var(--ink);font-size:1.05rem}
+nav.open{display:flex}
+nav a{text-decoration:none;padding:.4rem 0}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+
+.hero{text-align:center;padding:2.5rem 0 3.9rem}
+h1{font-size:clamp(2.4rem,9.5vw,5.25rem);line-height:1.08;letter-spacing:-.005em}
+.sub{font-size:clamp(.95rem,2.4vw,1.25rem);letter-spacing:.01em;margin:1rem auto 0;max-width:34rem;text-wrap:balance}
+.intro{font-size:.95rem;line-height:1.5;max-width:36rem;margin:3rem auto 1rem;text-wrap:pretty}
+.pill{display:inline-block;border:1.5px solid var(--moss);color:var(--moss);border-radius:999px;padding:.6rem 1.9rem;font-size:1.05rem;text-decoration:none;transition:background .2s,color .2s}
+.pill:hover{background:var(--moss);color:var(--on)}
+
+.photos{display:grid;gap:1.5rem}
+.photos img,.about img,.split img{width:100%;height:auto}
+.photos img{aspect-ratio:1039/850;object-fit:cover}
+
+section{padding-block:clamp(4rem,10vw,7rem) 0}
+section:last-of-type{padding-bottom:clamp(4rem,10vw,7rem)}
+.band{background:var(--sand);padding-bottom:clamp(4rem,10vw,7rem);margin-top:clamp(4rem,10vw,7rem)}
+h2{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;margin-bottom:2rem}
+.lead{font:300 clamp(1.25rem,2.2vw,1.8rem)/1.3 var(--serif);margin:0 0 1.25rem;text-wrap:pretty}
+.label{font-size:1.05rem;margin:0 0 1.25rem 1.25rem}
+
+.about{display:grid;grid-template-areas:"label" "pic" "text";gap:0}
+.about .label{grid-area:label;margin-bottom:1.35rem}
+.about img{grid-area:pic;aspect-ratio:1039/965;object-fit:cover;margin-bottom:1.35rem}
+.about .txt{grid-area:text}
+
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:2.5rem 1.5rem;border-bottom:1px solid var(--ink)}
+.list li:last-child{border-bottom:0}
+.list h3{font-size:clamp(1.4rem,3.4vw,1.9rem);line-height:1.2;margin-bottom:1rem}
+.list p{margin:0;max-width:34rem;text-wrap:pretty}
+.split{display:grid;gap:1.75rem}
+.split img{aspect-ratio:1039/607;object-fit:cover}
+.split .list li:first-child{padding-top:.5rem}
+#como-trabajo .list li:first-child{padding-top:.5rem}
+.band h2,#como-trabajo h2{padding-inline:0}
+.band h2{padding-inline:1.5rem}
+
+.contact{display:grid;gap:2.75rem}
+.contact .label{margin-left:0}
+form{display:grid;border:1px solid var(--card);border-radius:2.25rem;padding:1.6rem 1.5rem 1.75rem}
+label{display:grid;gap:.5rem;margin-bottom:1.1rem}
+input,textarea{font:400 1rem var(--sans);color:var(--ink);background:transparent;border:1px solid var(--field);border-radius:999px;padding:.5rem 1.1rem;height:2.6rem;width:100%}
+textarea{height:5.6rem;border-radius:1.5rem;padding-top:.7rem;resize:vertical}
+.send{background:var(--moss);color:var(--on);border:0;border-radius:999px;height:2.6rem;font:400 1.05rem var(--sans);cursor:pointer;margin-top:.3rem}
+.send:hover{filter:brightness(1.1)}
+.note{margin:.9rem 0 0;font-size:.9rem}
+.note:empty{display:none}
+
+footer{padding:3.5rem 0 5.5rem;font-size:.9rem}
+.fab{position:fixed;right:var(--gutter);bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));z-index:5;width:8.8rem;background:var(--moss);color:var(--on);border-radius:999px;padding:.55rem 1rem;text-align:center;text-decoration:none;font-size:1.02rem;line-height:1.2;transition:opacity .25s,visibility .25s}
+.fab.off{opacity:0;visibility:hidden}
+
+@media (min-width:50rem){
+:root{--gutter:3rem}
+.menu{display:none}
+nav{display:flex;position:static;flex-direction:row;gap:2.5rem;padding:0;border:0;background:none;font-size:1rem}
+.logo{margin-left:0}
+.hero{padding:5rem 0 4.5rem}
+.sub{margin-top:1.25rem}
+.intro{font-size:1.05rem;margin-top:3.25rem}
+.photos{grid-template-columns:repeat(3,1fr)}
+.about{grid-template-columns:.9fr 1.1fr;grid-template-areas:"pic label" "pic text";grid-template-rows:auto 1fr;column-gap:4rem;align-items:start}
+.about .label{margin-left:0}
+.about img{margin:0}
+.split{grid-template-columns:.9fr 1.1fr;column-gap:4rem;align-items:start}
+.split img{position:sticky;top:2rem}
+.list li{padding-inline:0}
+.band h2{padding-inline:0}
+.contact{grid-template-columns:1fr 1fr;column-gap:4rem;align-items:start}
+.contact .label{margin-left:0}
+}
+
+.quote{position:relative;margin-top:clamp(4rem,10vw,7rem);min-height:22rem;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;isolation:isolate}
+.quote img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.quote::before{content:"";position:absolute;inset:0;background:rgba(24,38,30,.38);z-index:-1}
+.quote img{object-position:center 70%}
+.hero .sub{margin-bottom:2.25rem}
+.quote p{font:300 clamp(1.7rem,5vw,3.2rem)/1.2 var(--serif);max-width:34rem;margin:0;padding:4rem var(--gutter);text-wrap:balance}
+.method-intro{font:300 clamp(1.25rem,2.2vw,1.7rem)/1.35 var(--serif);max-width:38rem;margin:0 0 2.5rem;text-wrap:pretty}
+.pillars{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.pillars li{padding:1.75rem 0;border-top:1px solid var(--ink)}
+.pillars h3{font-size:clamp(1.4rem,3.2vw,1.8rem);line-height:1.2;margin-bottom:.75rem}
+.pillars p{margin:0;max-width:30rem;text-wrap:pretty}
+.aside{margin:1.5rem 0 0;font-size:1.05rem;max-width:34rem;text-wrap:pretty}
+.aside.note2{font-size:.9rem;margin:2rem 0 2.5rem;opacity:.75}
+.faq{max-width:46rem}
+details{border-top:1px solid var(--ink)}
+details:last-of-type{border-bottom:1px solid var(--ink)}
+summary{list-style:none;cursor:pointer;padding:1.4rem 0;font:300 clamp(1.25rem,3vw,1.6rem)/1.3 var(--serif);display:flex;justify-content:space-between;gap:1.5rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 1.8rem/1 var(--sans);color:var(--moss);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
+.test-grid{display:grid;gap:1.75rem;align-items:center}
+.test-grid img{width:100%;height:auto;aspect-ratio:760/620;object-fit:cover}
+.test-note{margin:0 0 2rem;max-width:30rem}
+@media (min-width:50rem){.test-grid{grid-template-columns:.9fr 1.1fr;column-gap:4rem}}
+.mail{margin:1.5rem 0 0;font-size:1rem}
+.mail a{color:var(--moss);text-underline-offset:4px}
+.foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:baseline}
+.foot nav{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;gap:.5rem 1.5rem;padding:0;border:0;background:none;font-size:.9rem}
+@media (min-width:50rem){
+.pillars{grid-template-columns:1fr 1fr;column-gap:4rem}
+.method{display:grid;grid-template-columns:.9fr 1.1fr;column-gap:4rem;align-items:start}
+.method h2{padding-inline:0;margin-bottom:1.5rem}
+.method .list li:first-child{padding-top:.5rem}
+.aside.note2{margin-bottom:0}
+.method-intro{margin-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.fab{display:none}}
+
+.legal{max-width:44rem;margin:0 auto;padding:3rem clamp(2rem,8vw,4rem) 3rem}
+.legal h1{font:300 clamp(2rem,6vw,3.2rem)/1.1 var(--serif);margin:0 0 .5rem}
+.legal h2{font:400 clamp(1.25rem,3vw,1.5rem)/1.25 var(--serif);margin:2.25rem 0 .6rem;padding:0}
+.legal p,.legal li{font-size:1rem;line-height:1.65;max-width:none}
+.legal ul{padding-left:1.2rem;margin:.5rem 0}
+.legal .upd{opacity:.75;font-size:.9rem;margin:0 0 1.5rem}
+.legal .back{display:inline-block;margin-bottom:1.5rem;font-size:.95rem}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="../">Paula Gomis</a></div></header>
+<main class="legal">
+<a class="back" href="../">← Volver al inicio</a>
+<h1>Política de privacidad</h1>
+<p class="upd">Última actualización: 8 de diciembre de 2026</p>
+<h2>Responsable del tratamiento</h2>
+<ul>
+<li>Responsable: Paula Gomis Pastor, NIF 48724306W</li>
+<li>Domicilio: Barcelona</li>
+<li>Correo electrónico: <a href="mailto:info@paulagomis.com">info@paulagomis.com</a></li>
+</ul>
+<h2>Qué datos trato y para qué</h2>
+<p>Solo trato los datos que tú me envías al escribirme: tu nombre, tu correo electrónico y el contenido de tu mensaje. Los uso únicamente para responder a tu consulta.</p>
+<p>El formulario de contacto de esta web no almacena nada: al enviarlo se abre tu aplicación de correo con el mensaje preparado, y el mensaje solo llega a mí cuando tú lo envías.</p>
+<h2>Base legal</h2>
+<p>Tu consentimiento, que das al escribirme, y la aplicación de medidas precontractuales a petición tuya si me consultas por el acompañamiento (artículo 6.1 a y b del RGPD).</p>
+<h2>Conservación</h2>
+<p>Conservaré tus datos mientras dure la comunicación y, después, durante el tiempo necesario para atender posibles responsabilidades legales. Después los eliminaré.</p>
+<h2>Destinatarios</h2>
+<p>No cedo tus datos a terceros, salvo obligación legal. Los mensajes que envías a info@paulagomis.com se reenvían a mi correo personal mediante un servicio de reenvío de correo (ImprovMX) y se reciben en Gmail (Google). Estos proveedores pueden tratar los datos fuera del Espacio Económico Europeo con las garantías previstas por la normativa.</p>
+<h2>El test «¿Cómo te relacionas?»</h2>
+<p>Tus respuestas al test no se guardan ni se envían a ningún sitio: se procesan en tu propio navegador y desaparecen al cerrar o recargar la página.</p>
+<h2>Cookies y servicios de terceros</h2>
+<p>Este sitio no utiliza cookies propias, ni de analítica ni de publicidad. Para mostrar los tipos de letra, tu navegador carga fuentes desde Google Fonts, por lo que Google puede recibir tu dirección IP. La página está alojada en GitHub Pages (GitHub), que puede registrar datos técnicos de la visita, como la dirección IP.</p>
+<h2>Tus derechos</h2>
+<p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a <a href="mailto:info@paulagomis.com">info@paulagomis.com</a>. También puedes retirar tu consentimiento en cualquier momento. Si consideras que tus datos no se tratan correctamente, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>
+
+</main>
+<footer><div class="wrap foot"><span>© Paula Gomis · <a href="mailto:info@paulagomis.com">info@paulagomis.com</a></span><nav aria-label="Pie"><a href="../aviso-legal/">Aviso legal</a><a href="../privacidad/">Política de privacidad</a></nav></div></footer>
+</body>
+</html>
