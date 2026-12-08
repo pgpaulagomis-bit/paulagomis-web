@@ -100,6 +100,34 @@ nav{display:flex;position:static;flex-direction:row;gap:2.5rem;padding:0;border:
 .contact{grid-template-columns:1fr 1fr;column-gap:4rem;align-items:start}
 .contact .label{margin-left:0}
 }
+
+.quote{position:relative;margin-top:clamp(4rem,10vw,7rem);min-height:22rem;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;isolation:isolate}
+.quote img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.quote::before{content:"";position:absolute;inset:0;background:rgba(24,38,30,.52);z-index:-1}
+.quote p{font:300 clamp(1.7rem,5vw,3.2rem)/1.2 var(--serif);max-width:34rem;margin:0;padding:4rem var(--gutter);text-wrap:balance}
+.method-intro{font:300 clamp(1.25rem,2.2vw,1.7rem)/1.35 var(--serif);max-width:38rem;margin:0 0 2.5rem;text-wrap:pretty}
+.pillars{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.pillars li{padding:1.75rem 0;border-top:1px solid var(--ink)}
+.pillars h3{font-size:clamp(1.4rem,3.2vw,1.8rem);line-height:1.2;margin-bottom:.75rem}
+.pillars p{margin:0;max-width:30rem;text-wrap:pretty}
+.aside{margin:2.5rem 0 2.5rem;font-size:.95rem;max-width:38rem;text-wrap:pretty}
+.faq{max-width:46rem}
+details{border-top:1px solid var(--ink)}
+details:last-of-type{border-bottom:1px solid var(--ink)}
+summary{list-style:none;cursor:pointer;padding:1.4rem 0;font:300 clamp(1.25rem,3vw,1.6rem)/1.3 var(--serif);display:flex;justify-content:space-between;gap:1.5rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 1.8rem/1 var(--sans);color:var(--moss);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
+.foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:baseline}
+.foot nav{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;gap:.5rem 1.5rem;padding:0;border:0;background:none;font-size:.9rem}
+@media (min-width:50rem){
+.pillars{grid-template-columns:1fr 1fr;column-gap:4rem}
+.method{display:grid;grid-template-columns:.9fr 1.1fr;column-gap:4rem;align-items:start}
+.method>div:first-child{position:sticky;top:2rem}
+.aside{margin-bottom:0}
+.method-intro{margin-bottom:0}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.fab{display:none}}
 </style>
@@ -108,7 +136,7 @@ nav{display:flex;position:static;flex-direction:row;gap:2.5rem;padding:0;border:
 <header><div class="wrap bar">
 <a class="logo" href="#inicio">Paula Gomis</a>
 <button class="menu" id="mb" aria-expanded="false" aria-controls="nv" aria-label="Menú"><svg width="33" height="21" viewBox="0 0 33 21" aria-hidden="true"><path d="M0 2H33M0 19H33" stroke="currentColor" stroke-width="2"/></svg></button>
-<nav id="nv" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#como-trabajo">Cómo trabajo</a><a href="#acompanamiento">Mi acompañamiento</a><a href="#contacto">Contacto</a></nav>
+<nav id="nv" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#metodologia">Metodología</a><a href="#como-trabajo">Cómo trabajo</a><a href="#acompanamiento">Mi acompañamiento</a><a href="#contacto">Contacto</a></nav>
 </div></header>
 
 <main>
@@ -138,6 +166,24 @@ nav{display:flex;position:static;flex-direction:row;gap:2.5rem;padding:0;border:
 </div>
 </div></section>
 
+<div class="quote"><img src="img/bosque.jpg" alt="" width="1000" height="818" loading="lazy"><p>Mirar hacia dentro para dejar de repetir la misma historia</p></div>
+
+<section id="metodologia"><div class="wrap">
+<h2>Mi metodología</h2>
+<div class="method">
+<div>
+<p class="method-intro">No hay un programa cerrado. Cada proceso se construye contigo, a tu ritmo y desde el respeto por tu historia.</p>
+<p class="aside">Es un acompañamiento de autoconocimiento y gestión emocional. No sustituye la atención de un profesional de la psicología.</p>
+</div>
+<ul class="pillars">
+<li><h3>Parto de tu historia</h3><p>Exploramos lo que has vivido para entender de dónde vienen tus patrones y cómo influyen hoy.</p></li>
+<li><h3>Apego y vínculos</h3><p>Miramos cómo aprendiste a relacionarte y qué necesidades emocionales se repiten en tus relaciones.</p></li>
+<li><h3>Emociones y creencias</h3><p>Desde mi formación en Bioneuroemoción, observamos las creencias que condicionan tus decisiones.</p></li>
+<li><h3>Sin prisa y sin juicio</h3><p>Escucha, reflexión y compromiso con tu propio cambio. Tú marcas hasta dónde quieres llegar.</p></li>
+</ul>
+</div>
+</div></section>
+
 <section id="como-trabajo"><div class="wrap">
 <h2>Cómo trabajo</h2>
 <ul class="list">
@@ -160,6 +206,16 @@ nav{display:flex;position:static;flex-direction:row;gap:2.5rem;padding:0;border:
 </div>
 </div></section>
 
+<section id="preguntas"><div class="wrap">
+<h2>Preguntas frecuentes</h2>
+<div class="faq">
+<details><summary>¿Es terapia psicológica?</summary><p>No. Es un acompañamiento de autoconocimiento y gestión emocional, y no sustituye la atención de un psicólogo o psiquiatra. Si lo que necesitas es ese apoyo, te lo diré con total sinceridad y te orientaré.</p></details>
+<details><summary>¿Cómo empiezo?</summary><p>Escríbeme con el formulario o por correo. Nos conocemos en una primera sesión, me cuentas qué te trae y valoramos juntas si puedo acompañarte.</p></details>
+<details><summary>¿Hay un programa cerrado?</summary><p>No. Cada persona es distinta, así que acordamos los temas que quieres trabajar y cuántas sesiones necesitamos.</p></details>
+<details><summary>¿Qué necesito para empezar?</summary><p>Ganas de mirar hacia dentro y apertura para ver las cosas de otra manera. Lo demás lo vamos construyendo juntas.</p></details>
+</div>
+</div></section>
+
 <section id="contacto"><div class="wrap">
 <h2>Contacto</h2>
 <div class="contact">
@@ -178,7 +234,7 @@ nav{display:flex;position:static;flex-direction:row;gap:2.5rem;padding:0;border:
 </div></section>
 </main>
 
-<footer><div class="wrap">© Paula Gomis</div></footer>
+<footer><div class="wrap foot"><span>© Paula Gomis</span><nav aria-label="Pie"><a href="#inicio">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#metodologia">Metodología</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav></div></footer>
 <a class="fab" href="#sobre-mi">Conoce mi enfoque</a>
 <script>
 var mb=document.getElementById('mb'),nv=document.getElementById('nv');
