@@ -286,10 +286,10 @@ document.getElementById('f').addEventListener('submit',function(e){
   e.preventDefault();
   var f=e.target,m=document.getElementById('msg'),btn=f.querySelector('.send'),d=new FormData(f);
   if(d.get('_honey'))return;
-  d.append('_subject','Contacto desde la web');d.append('_template','table');d.append('_captcha','false');
+  d.append('access_key','4eb9b45b-c93b-4124-8b83-b5ccce9d12ff');d.append('subject','Contacto desde la web paulagomis.com');d.append('from_name','Web Paula Gomis');d.delete('_honey');
   btn.disabled=true;m.textContent='Enviando…';
   var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){ac&&ac.abort()},12000);
-  fetch('https://formsubmit.co/ajax/info@paulagomis.com',{method:'POST',headers:{'Accept':'application/json'},body:d,signal:ac?ac.signal:undefined})
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:d,signal:ac?ac.signal:undefined})
     .then(function(r){return r.text()})
     .then(function(t){
       clearTimeout(to);var j={};try{j=JSON.parse(t)}catch(x){}
