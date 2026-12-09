@@ -286,9 +286,11 @@ document.getElementById('f').addEventListener('submit',function(e){
   if(d.get('_honey'))return;
   d.append('_subject','Contacto desde la web');d.append('_template','table');d.append('_captcha','false');
   btn.disabled=true;m.textContent='Enviando…';
-  fetch('https://formsubmit.co/ajax/info@paulagomis.com',{method:'POST',headers:{'Accept':'application/json'},body:d})
-    .then(function(r){return r.json()})
-    .then(function(j){
+  var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){ac&&ac.abort()},12000);
+  fetch('https://formsubmit.co/ajax/info@paulagomis.com',{method:'POST',headers:{'Accept':'application/json'},body:d,signal:ac?ac.signal:undefined})
+    .then(function(r){return r.text()})
+    .then(function(t){
+      clearTimeout(to);var j={};try{j=JSON.parse(t)}catch(x){}
       if(j.success==='true'||j.success===true){f.reset();m.textContent='Gracias, he recibido tu mensaje. Te responderé lo antes posible.'}
       else throw 0})
     .catch(function(){m.textContent='No se ha podido enviar. Puedes escribirme directamente a info@paulagomis.com.'})
