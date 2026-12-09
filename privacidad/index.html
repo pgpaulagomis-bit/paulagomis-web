@@ -25,6 +25,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0;text-wrap:balance}
 header{border-bottom:1px solid var(--ink)}
 .bar{display:flex;align-items:center;justify-content:space-between;min-height:3.9rem;position:relative}
 .logo{font:400 1.2rem/1 var(--serif);letter-spacing:.005em;text-decoration:none;margin-left:1.25rem}
+.logo{position:relative;display:inline-block;padding-bottom:.55rem}
+.logo::after{content:"";position:absolute;left:0;bottom:0;width:2.25rem;height:1.5px;background:var(--moss)}
 .menu{background:none;border:0;padding:.6rem;margin-right:-.6rem;color:var(--ink);cursor:pointer;line-height:0}
 nav{display:none;position:absolute;right:var(--gutter);top:100%;z-index:6;flex-direction:column;gap:.15rem;padding:.9rem 1.5rem;background:var(--paper);border:1px solid var(--ink);font-size:1.05rem}
 nav.open{display:flex}
