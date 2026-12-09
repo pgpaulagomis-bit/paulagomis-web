@@ -162,6 +162,13 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.fab{display:none}}
+
+#inicio.hero-full{position:relative;padding:0 0 22vh!important;box-sizing:border-box;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;flex-direction:row;align-items:center;background:url(img/sillones-grande.jpg) 50% 22%/cover no-repeat;isolation:isolate}
+#inicio.hero-full::before{content:"";position:absolute;inset:0;background:var(--paper);opacity:.6;z-index:-1}
+#inicio.hero-full .wrap{width:100%}
+#inicio.hero-full .hero{padding:0;flex:none}
+#inicio.hero-full .pill:not(.solid){background:rgba(242,242,242,.55)}
+@media (max-width:700px){#inicio.hero-full{background:url(img/sillones-movil.jpg) 50% 60%/cover no-repeat;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);align-items:flex-start;padding:16vh 0 0!important}}
 </style>
 </head>
 <body>
@@ -172,18 +179,13 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 </div></header>
 
 <main>
-<div class="wrap" id="inicio">
+<section id="inicio" class="hero-full"><div class="wrap">
 <div class="hero">
 <h1>Paula Gomis</h1>
 <p class="sub">Descubre qué hay detrás de la historia que te cuentas</p>
 <div class="hero-btns"><a class="pill solid" href="test/">Hacer el test</a><a class="pill" href="#sobre-mi">Conoce mi enfoque</a></div>
 </div>
-<div class="photos">
-<img src="img/bosque.jpg" alt="Sendero de un bosque con la luz del sol entre los árboles" width="1000" height="818">
-<img src="img/sillones.jpg" alt="Dos sillones frente a una ventana con vistas a la montaña" width="760" height="620">
-<img src="img/planta.jpg" alt="Planta, taza y cuaderno abierto sobre una mesa de madera" width="760" height="603">
-</div>
-</div>
+</div></section>
 
 <section id="sobre-mi"><div class="wrap">
 <h2>Sobre mí</h2>
