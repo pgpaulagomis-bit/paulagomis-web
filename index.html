@@ -49,7 +49,7 @@ h2{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;margin-bottom:2rem}
 .lead{font:300 clamp(1.25rem,2.2vw,1.8rem)/1.3 var(--serif);margin:0 0 1.25rem;text-wrap:pretty}
 .label{font-size:1.05rem;margin:0 0 1.25rem 1.25rem}
 
-.about{display:grid;grid-template-areas:"label" "pic" "text";gap:0}
+.about{display:grid;grid-template-areas:"pic" "text";gap:0}
 .about .label{grid-area:label;margin-bottom:1.35rem}
 .about img{grid-area:pic;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%;margin-bottom:1.35rem}
 .about .txt{grid-area:text}
@@ -91,7 +91,7 @@ nav{display:flex;position:static;flex-direction:row;gap:2.5rem;padding:0;border:
 .sub{margin-top:1.25rem}
 .intro{font-size:1.05rem;margin-top:3.25rem}
 .photos{grid-template-columns:repeat(3,1fr)}
-.about{grid-template-columns:.9fr 1.1fr;grid-template-areas:"pic label" "pic text";grid-template-rows:auto 1fr;column-gap:4rem;align-items:start}
+.about{grid-template-columns:.9fr 1.1fr;grid-template-areas:"pic text";column-gap:4rem;align-items:start}
 .about .label{margin-left:0}
 .about img{margin:0}
 .split{grid-template-columns:.9fr 1.1fr;column-gap:4rem;align-items:start}
@@ -169,7 +169,6 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 <section id="sobre-mi"><div class="wrap">
 <h2>Sobre mí</h2>
 <div class="about">
-<p class="label">Mi enfoque</p>
 <img src="img/paula.jpg" alt="Paula Gomis" width="1000" height="1333">
 <div class="txt">
 <p class="lead">Mi camino empezó con mis propias experiencias en las relaciones. Sentía un malestar que no sabía explicar, y aun así tenía claro que tenía que existir otra forma de habitarlas: más tranquila y más sana para mí.</p>
