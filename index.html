@@ -122,7 +122,8 @@ nav{display:flex;position:static;flex-direction:row;gap:2.5rem;padding:0;border:
 .m-cols li{padding:1.75rem 0;border-top:1px solid var(--line)}
 .m-cols h3{font-size:clamp(1.3rem,3vw,1.6rem);line-height:1.2;margin:0 0 .6rem}
 .m-cols p{margin:0;max-width:30rem;text-wrap:pretty}
-.m-note{margin:2.5rem 0 0;max-width:38rem;font-size:.9rem;opacity:.85}
+.m-note{margin:3rem 0 0;max-width:40rem;font-size:.9rem;line-height:1.55;border:1px solid var(--line);border-radius:1rem;padding:1.1rem 1.4rem;background:rgba(255,255,255,.35)}
+@media (prefers-color-scheme:dark){.m-note{background:rgba(255,255,255,.05)}}
 .pillars{display:grid;gap:0;margin:0;padding:0;list-style:none}
 .pillars li{padding:1.75rem 0;border-top:1px solid var(--ink)}
 .pillars h3{font-size:clamp(1.4rem,3.2vw,1.8rem);line-height:1.2;margin-bottom:.75rem}
@@ -208,9 +209,9 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 <section id="como-trabajo"><div class="wrap">
 <h2>Cómo trabajo</h2>
 <ul class="list">
-<li><h3>1. Sesión inicial</h3><p>Nos conocemos, me cuentas qué te trae y valoramos juntas si puedo acompañarte. Si lo que necesitas es el apoyo de un psicólogo, te lo diré con total sinceridad y te orientaré.</p></li>
+<li><h3>1. Sesión inicial</h3><p>Nos conocemos, me cuentas qué te trae y valoramos juntos si puedo acompañarte. Si lo que necesitas es el apoyo de un psicólogo, te lo diré con total sinceridad y te orientaré.</p></li>
 <li><h3>2. Definimos tu proceso</h3><p>Cada persona es distinta, así que no hay un programa cerrado. Acordamos los temas que quieres trabajar y cuántas sesiones necesitamos.</p></li>
-<li><h3>3. Acompañamiento individual</h3><p>Sesiones personalizadas para ir al fondo de lo que te está bloqueando, desde el compromiso con tu propio cambio y la apertura a mirar las cosas de otra manera.</p></li>
+<li><h3>3. Acompañamiento individual</h3><p>Sesiones personalizadas para trabajar lo que te está bloqueando y aprender a mirar las cosas desde otro lugar.</p></li>
 </ul>
 </div></section>
 
@@ -242,7 +243,7 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
 <details><summary>¿Es terapia psicológica?</summary><p>No. Es un acompañamiento de autoconocimiento y gestión emocional, y no sustituye la atención de un psicólogo o psiquiatra. Si lo que necesitas es ese apoyo, te lo diré con total sinceridad y te orientaré.</p></details>
-<details><summary>¿Cómo empiezo?</summary><p>Escríbeme con el formulario o por correo. Nos conocemos en una primera sesión, me cuentas qué te trae y valoramos juntas si puedo acompañarte.</p></details>
+<details><summary>¿Cómo empiezo?</summary><p>Escríbeme con el formulario o por correo. Nos conocemos en una primera sesión, me cuentas qué te trae y valoramos juntos si puedo acompañarte.</p></details>
 <details><summary>¿Hay un programa cerrado?</summary><p>No. Cada persona es distinta, así que acordamos los temas que quieres trabajar y cuántas sesiones necesitamos. Eso sí, hay un máximo de sesiones según cada persona: poner un límite desde el principio ayuda a sostener el compromiso con el cambio.</p></details>
 <details><summary>¿Es online o presencial?</summary><p>Trabajo online, así que puedes hacerlo desde donde estés.</p></details>
 </div>
@@ -267,8 +268,8 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 </div></section>
 </main>
 
-<footer><div class="wrap foot"><span>© Paula Gomis · <a href="mailto:info@paulagomis.com">info@paulagomis.com</a></span><nav aria-label="Pie"><a href="#inicio">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#metodologia">Metodología</a><a href="#preguntas">Preguntas</a><a href="test/">Test</a><a href="#contacto">Contacto</a><a href="aviso-legal/">Aviso legal</a><a href="privacidad/">Política de privacidad</a></nav></div></footer>
-<a class="fab" href="#sobre-mi">Conoce mi enfoque</a>
+<footer><div class="wrap foot"><span>© Paula Gomis · <a href="mailto:info@paulagomis.com">info@paulagomis.com</a></span><nav aria-label="Pie"><a href="#inicio">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#metodologia">Metodología</a><a href="#como-trabajo">Cómo trabajo</a><a href="#acompanamiento">En qué te acompaño</a><a href="test/">Test</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a><a href="aviso-legal/">Aviso legal</a><a href="privacidad/">Política de privacidad</a></nav></div></footer>
+<a class="fab" href="#sobre-mi">Sobre mí</a>
 <script>
 var mb=document.getElementById('mb'),nv=document.getElementById('nv');
 mb.addEventListener('click',function(){var o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
@@ -280,9 +281,8 @@ document.getElementById('f').addEventListener('submit',function(e){
   location.href='mailto:info@paulagomis.com?subject='+encodeURIComponent('Contacto desde la web')+'&body='+encodeURIComponent(body);
   document.getElementById('msg').textContent='Se abrirá tu aplicación de correo para enviar el mensaje.';
 });
-var fab=document.querySelector('.fab'),seen=new Set();
-if('IntersectionObserver' in window){var fo=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target.id):seen.delete(e.target.id)});fab.classList.toggle('off',seen.size>0)});
-['sobre-mi','contacto'].forEach(function(id){fo.observe(document.getElementById(id))})}
+var fab=document.querySelector('.fab');
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){fab.classList.toggle('off',!e.isIntersecting)})}).observe(document.getElementById('inicio'))}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 </script>
 </body>
