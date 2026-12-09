@@ -113,6 +113,14 @@ nav{display:flex;position:static;flex-direction:row;gap:2.5rem;padding:0;border:
 #inicio .hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .quote p{font:300 clamp(1.7rem,5vw,3.2rem)/1.2 var(--serif);max-width:34rem;margin:0;padding:4rem var(--gutter);text-wrap:balance}
 .method-intro{font:300 clamp(1.25rem,2.2vw,1.7rem)/1.35 var(--serif);max-width:38rem;margin:0 0 2.5rem;text-wrap:pretty}
+.dark{background:var(--moss);color:var(--on);padding-bottom:clamp(3.5rem,8vw,5.5rem)}
+.dark h2{color:var(--on)}
+.m-lead{font:300 clamp(1.45rem,3.2vw,2.3rem)/1.3 var(--serif);max-width:44rem;margin:0 0 3rem;text-wrap:balance}
+.m-cols{list-style:none;margin:0;padding:0;display:grid}
+.m-cols li{padding:1.75rem 0;border-top:1px solid rgba(255,255,255,.45)}
+.m-cols h3{font-size:clamp(1.3rem,3vw,1.6rem);line-height:1.2;margin:0 0 .6rem}
+.m-cols p{margin:0;max-width:30rem;text-wrap:pretty}
+.m-note{margin:2.5rem 0 0;max-width:38rem;font-size:.9rem;opacity:.85}
 .pillars{display:grid;gap:0;margin:0;padding:0;list-style:none}
 .pillars li{padding:1.75rem 0;border-top:1px solid var(--ink)}
 .pillars h3{font-size:clamp(1.4rem,3.2vw,1.8rem);line-height:1.2;margin-bottom:.75rem}
@@ -137,6 +145,9 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 .foot nav{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;gap:.5rem 1.5rem;padding:0;border:0;background:none;font-size:.9rem}
 @media (min-width:50rem){
 .pillars{grid-template-columns:1fr 1fr;column-gap:4rem}
+.m-cols{grid-template-columns:repeat(3,1fr);column-gap:3rem}
+.m-cols li{padding:1.75rem 0 0}
+.m-cols h3{min-height:2.5em}
 .method{display:grid;grid-template-columns:.9fr 1.1fr;column-gap:4rem;align-items:start}
 .method h2{padding-inline:0;margin-bottom:1.5rem}
 .method .list li:first-child{padding-top:.5rem}
@@ -181,20 +192,15 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 
 <div class="quote"><img src="img/atardecer.jpg" alt="" width="1774" height="887" loading="lazy"><p>Mirar hacia dentro para dejar de repetir la misma historia</p></div>
 
-<section id="metodologia"><div class="wrap">
-<div class="method">
-<div>
+<section id="metodologia" class="dark"><div class="wrap">
 <h2>Mi metodología</h2>
-<p class="method-intro">Mi metodología se basa en el compromiso con el cambio. Para volver a tu esencia, necesitamos desaprender lo aprendido y revisar las creencias que se instauraron en ti.</p>
-<p class="aside note2">Es un acompañamiento de autoconocimiento y gestión emocional. No sustituye la atención de un profesional de la psicología.</p>
-</div>
-<ul class="list">
-<li><h3>Compromiso con el cambio</h3><p>Es la base de todo el proceso: querer cambiar y estar dispuesto a dejar de sostener lo que te hace sufrir.</p></li>
-<li><h3>Desaprender lo aprendido</h3><p>Desde mi formación en Bioneuroemoción, revisamos las creencias instauradas y los patrones que te condicionan hoy.</p></li>
+<p class="m-lead">Se basa en el compromiso con el cambio: dejar de sostener la historia que te ha hecho sufrir para volver a tu esencia.</p>
+<ul class="m-cols">
+<li><h3>Desaprender lo aprendido</h3><p>Desde mi formación en Bioneuroemoción, revisamos las creencias que se instauraron en ti y los patrones que hoy te condicionan.</p></li>
 <li><h3>Hacer consciente lo inconsciente</h3><p>Detrás de la historia que te cuentas hay otra que no ves. La sacamos a la luz para que puedas elegir cómo seguir.</p></li>
-<li><h3>Volver a tu esencia</h3><p>Al soltar la historia que ya no te sirve, vas reconectando contigo y con tu forma de vivir y de vincularte.</p></li>
+<li><h3>Volver a tu esencia</h3><p>Al soltar lo que ya no te sirve, reconectas contigo y con tu forma de vivir y de vincularte.</p></li>
 </ul>
-</div>
+<p class="m-note">Es un acompañamiento de autoconocimiento y gestión emocional. No sustituye la atención de un profesional de la psicología.</p>
 </div></section>
 
 <section id="como-trabajo"><div class="wrap">
