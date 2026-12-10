@@ -39,7 +39,7 @@ p{margin:0 0 1.25rem}
 .bar{height:.4rem;background:var(--line);border-radius:1rem;margin:0 0 2rem;overflow:hidden}
 .bar span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
 .opt{display:block;width:100%;text-align:left;background:transparent;color:var(--fg);border:1.5px solid var(--field);border-radius:1.5rem;padding:1rem 1.3rem;margin:0 0 .75rem;font:400 1rem/1.5 var(--sans);cursor:pointer;transition:background .2s,border-color .2s}
-.opt:hover{border-color:var(--accent);background:var(--mist)}
+@media (hover:hover){#opts.ready .opt:hover{border-color:var(--accent);background:var(--mist)}}
 .count{font-size:.9rem;color:var(--muted);margin:0 0 .5rem}
 .res{display:grid;gap:.9rem;margin:0 0 2rem}
 .res div{display:grid;gap:.3rem}
@@ -124,6 +124,8 @@ function ask(){
   $("count").textContent="Pregunta "+(i+1)+" de "+Q.length;
   $("q").textContent=x.q;
   var box=$("opts");box.innerHTML="";
+  box.classList.remove("ready");
+  box.addEventListener("mousemove",function(){box.classList.add("ready")},{once:true});
   ORD[i%4].forEach(function(k){
     var b=document.createElement("button");
     b.type="button";b.className="opt";b.textContent=x[k];
