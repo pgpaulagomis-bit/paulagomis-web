@@ -45,16 +45,7 @@ p{margin:0 0 1.25rem}
 .opt{display:block;width:100%;text-align:left;background:transparent;color:var(--fg);border:1.5px solid var(--field);border-radius:1.5rem;padding:1rem 1.3rem;margin:0 0 .75rem;font:400 1rem/1.5 var(--sans);cursor:pointer;transition:background .2s,border-color .2s}
 @media (hover:hover){#opts.ready .opt:hover{border-color:var(--accent);background:var(--mist)}}
 .count{font-size:.9rem;color:var(--muted);margin:0 0 .5rem}
-h3{font:400 1.25rem/1.3 var(--serif);margin:2rem 0 .75rem}
 .lead{font-size:1.1rem}
-#result ul{margin:0 0 1.25rem;padding-left:1.2rem}
-#result li{margin:0 0 .5rem}
-.quotes{list-style:none;padding-left:0!important}
-.quotes li{font-style:italic;border-left:2px solid var(--accent);padding-left:1rem}
-.styles{list-style:none;padding-left:0!important}
-.styles li{display:grid;gap:.1rem}
-.styles span{color:var(--muted);font-size:.95rem}
-.apego{font-style:italic;color:var(--muted);border-left:2px solid var(--line);padding-left:1rem}
 .note{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1.25rem;margin-top:2rem}
 .actions{display:flex;gap:.75rem;flex-wrap:wrap}
 [hidden]{display:none!important}
@@ -86,19 +77,6 @@ section{animation:fi .5s ease}
 <img class="art" src="../img/banco-apaisado.jpg" alt="Acuarela de dos personas sentadas en un banco frente a un lago en un parque" width="1000" height="750">
 <h1 id="rt"></h1>
 <p class="lead" id="rd"></p>
-<h3>En qué nos basamos</h3>
-<p id="rb"></p>
-<ul class="quotes" id="rq"></ul>
-<h3>Cómo te relacionas</h3>
-<ul id="rr"></ul>
-<h3>Lo que te da miedo</h3>
-<p id="rm"></p>
-<h3>Lo que puede esconder ese miedo</h3>
-<p id="re"></p>
-<div id="r2box" hidden><h3>También aparece en tus respuestas</h3><p id="r2"></p></div>
-<h3>Los cuatro estilos</h3>
-<ul class="styles" id="rs"></ul>
-<p class="apego" id="rx"></p>
 <div class="actions">
 <a class="btn" id="mail" href="#">Escríbeme</a>
 <button class="btn ghost" id="again" type="button">Volver a empezar</button>
@@ -125,10 +103,10 @@ var Q=[
 {q:"Cuando alguien te demuestra mucho cariño…",a:"Quiero más y me preocupa que no dure.",b:"Me incomoda un poco y no sé qué hacer con ello.",d:"Me gusta, pero desconfío y me pregunto qué querrá.",c:"Lo disfruto y lo agradezco con naturalidad."},
 {q:"En el fondo, pienso que en una relación…",a:"Tengo que esforzarme mucho para que no se vayan.",b:"Es mejor no depender de nadie.",d:"Acercarse mucho acaba doliendo.",c:"Se puede confiar en el otro y seguir siendo uno mismo."}
 ];
-var R={"a": {"n": "apego ansioso", "t": "Tu forma de vincularte se parece al apego ansioso", "d": "Quieres mucho y te entregas mucho. Pero en tus relaciones hay una vigilancia de fondo: estás pendiente de cualquier señal de que la otra persona se aleja.", "r": ["Un mensaje más seco o un plan cancelado te deja dando vueltas, y casi siempre acabas buscando el fallo en ti.", "En una discusión prefieres ceder o callarte antes que sostener la distancia.", "Pides de forma indirecta y esperas que el otro lo adivine. Si no lo hace, lo vives como una prueba de que no le importas."], "m": "Que te dejen. Y, más en concreto, que si la otra persona te conoce de verdad, con tus necesidades y tus enfados, decida que no mereces la pena.", "e": "Debajo suele haber una idea aprendida muy pronto: «el cariño hay que ganárselo». Es posible que en tu infancia el afecto llegara unas veces sí y otras no, y que estar alerta y adaptarte fuera la forma de no perderlo. La necesidad de fondo es legítima: sentir que te quieren tal como eres.", "x": "¿Qué necesidad tuya llevas tiempo sin decir en voz alta, por miedo a que sea demasiado?", "s": "Necesitas sentir que el vínculo es seguro y la distancia te inquieta."}, "b": {"n": "apego evitativo", "t": "Tu forma de vincularte se parece al apego evitativo", "d": "Eres una persona autosuficiente y lo vives como una fortaleza. Pero cuando una relación se vuelve más íntima, algo en ti busca espacio.", "r": ["Cuando alguien quiere avanzar, notas agobio y ganas de frenar, aunque esa persona te guste.", "En los malos momentos prefieres resolverlo sin ayuda. Contar lo que sientes te incomoda.", "Ante un conflicto o una emoción intensa del otro, te apartas o le quitas importancia."], "m": "Depender de alguien y perder tu libertad. Y, más en el fondo, necesitar a alguien y que no esté.", "e": "Es posible que aprendieras pronto que mostrar lo que necesitabas no servía de mucho, o incomodaba, y que lo más seguro era apañártelas sin ayuda. La distancia te protegió entonces. Debajo suele seguir habiendo una necesidad que cuesta reconocer: poder apoyarte en alguien sin sentir que pierdes una parte de ti.", "x": "¿Qué pasa en ti justo antes de poner distancia con alguien que te importa?", "s": "Te apoyas sobre todo en ti y la intimidad intensa te incomoda."}, "d": {"n": "apego desorganizado", "t": "Tu forma de vincularte se parece al apego desorganizado", "d": "Deseas la intimidad con mucha fuerza y, a la vez, te da miedo. Por eso tus relaciones pueden vivirse como un tira y afloja: te acercas, y cuando la otra persona llega, algo en ti se cierra.", "r": ["Pasas de querer arreglarlo todo enseguida a querer desaparecer.", "Te abres mucho de golpe y después te arrepientes y te reservas.", "Cuando alguien te demuestra cariño, te gusta, pero desconfías de lo que pueda haber detrás."], "m": "Que quien más te importa acabe haciéndote daño. Necesitas al otro y, al mismo tiempo, sientes que acercarte es peligroso.", "e": "Este estilo suele formarse cuando quien debía dar seguridad era también, a veces, fuente de miedo o de dolor. Se aprende que el refugio y el peligro pueden ser lo mismo. Tiene sentido que te protejas. La necesidad de fondo es poder estar cerca de alguien y sentirte a salvo a la vez.", "x": "¿En qué momento de una relación notas que algo en ti empieza a protegerse?", "s": "Deseas la intimidad y a la vez te da miedo."}, "c": {"n": "apego seguro", "t": "Tu forma de vincularte se parece al apego seguro", "d": "En general, te sientes a gusto con la intimidad y también con el espacio. Puedes acercarte sin perderte y separarte sin sentir que el vínculo se rompe.", "r": ["Si alguien tarda en contestar, no lo vives como algo contra ti.", "En una discusión puedes explicar tu punto de vista y escuchar el del otro.", "Pides lo que necesitas y aceptas un «ahora no» sin vivirlo como un rechazo."], "m": "Tus miedos no suelen dirigir tus relaciones, aunque estén. Es posible que aparezcan en momentos concretos: una pérdida, o una relación con alguien muy distante o muy demandante.", "e": "Este estilo suele formarse cuando hubo al menos una figura disponible de forma bastante constante. Eso no te hace inmune: ciertas personas o situaciones pueden despertar en ti patrones más ansiosos o evitativos, y merece la pena conocerlos.", "x": "¿Con qué persona o en qué tipo de relación dejas de sentir esa tranquilidad?", "s": "Te sientes a gusto con la intimidad y con el espacio, y puedes pedir lo que necesitas."}};
+var R={"a": {"t": "Tu forma de vincularte se parece al apego ansioso", "d": "Quieres mucho y te entregas mucho, pero vives tus relaciones con una vigilancia de fondo: un silencio o un cambio de tono te hacen pensar que algo va mal, y sueles buscar el fallo en ti. Para no perder al otro, cedes, te adaptas y pides de forma indirecta. Debajo suele haber un miedo antiguo a no ser suficiente, y una necesidad muy legítima: sentir que te quieren tal como eres."}, "b": {"t": "Tu forma de vincularte se parece al apego evitativo", "d": "Valoras mucho tu independencia y la vives como una fortaleza, pero cuando una relación se vuelve más íntima, algo en ti busca espacio. Ante el conflicto o las emociones intensas, tiendes a apartarte o a quitarles importancia, y prefieres resolver lo tuyo sin ayuda. Debajo suele haber miedo a depender de alguien y que no esté, y una necesidad que cuesta reconocer: poder apoyarte en otra persona sin sentir que te pierdes."}, "d": {"t": "Tu forma de vincularte se parece al apego desorganizado", "d": "Deseas la intimidad con fuerza y, a la vez, te da miedo. Tus relaciones pueden vivirse como un tira y afloja: te acercas mucho y, cuando la otra persona llega, algo en ti se cierra o desconfía. Debajo suele haber un miedo profundo a que quien más te importa acabe haciéndote daño, y una necesidad muy clara: poder estar cerca de alguien y sentirte a salvo al mismo tiempo."}, "c": {"t": "Tu forma de vincularte se parece al apego seguro", "d": "En general te sientes a gusto con la intimidad y también con el espacio. Puedes pedir lo que necesitas, escuchar al otro en una discusión y aceptar un «ahora no» sin vivirlo como un rechazo. Eso no significa que no tengas miedos, sino que no suelen dirigir tus relaciones. Aun así, ciertas personas o momentos pueden despertar en ti patrones más inquietos o más distantes, y merece la pena conocerlos."}};
 var KEYS=["a","b","d","c"];
 var ORD=[["c","a","b","d"],["b","d","c","a"],["d","c","a","b"],["a","b","d","c"]];
-var i=0,S,P;
+var i=0,S;
 function $(id){return document.getElementById(id)}
 function show(id){["intro","quiz","result"].forEach(function(s){$(s).hidden=(s!==id)})}
 function ask(){
@@ -142,37 +120,19 @@ function ask(){
   ORD[i%4].forEach(function(k){
     var b=document.createElement("button");
     b.type="button";b.className="opt";b.textContent=x[k];
-    b.onclick=function(){S[k]++;P[k].push(x[k]);i++;if(i<Q.length){ask()}else{finish()}};
+    b.onclick=function(){S[k]++;i++;if(i<Q.length){ask()}else{finish()}};
     box.appendChild(b);
   });
   $("q").focus();
 }
 function finish(){
   var ks=KEYS.slice().sort(function(p,q){return S[q]-S[p]});
-  var key=ks[0],k2=ks[1],r=R[key],n=Q.length;
-  function li(t){var e=document.createElement("li");e.textContent=t;return e}
-  function fill(id,arr){var u=$(id);u.innerHTML="";arr.forEach(function(t){u.appendChild(li(t))})}
+  var r=R[ks[0]];
   $("rt").textContent=r.t;$("rd").textContent=r.d;
-  $("rb").textContent=S[key]+(S[key]===1?" de tus "+n+" respuestas va":" de tus "+n+" respuestas van")+" en esta dirección. Por ejemplo, elegiste:";
-  fill("rq",P[key].slice(0,2).map(function(t){return "«"+t+"»"}));
-  fill("rr",r.r);
-  $("rm").textContent=r.m;$("re").textContent=r.e;
-  var box=$("r2box");
-  if(S[k2]>0&&S[key]-S[k2]<=2){
-    $("r2").textContent=S[k2]+" de tus respuestas van hacia el "+R[k2].n+": "+R[k2].s.charAt(0).toLowerCase()+R[k2].s.slice(1,-1)+". Es habitual que convivan dos estilos y que uno u otro pese más según la relación.";
-    box.hidden=false;
-  }else{box.hidden=true}
-  var u=$("rs");u.innerHTML="";
-  ks.forEach(function(k){
-    var e=document.createElement("li"),h=document.createElement("strong"),d=document.createElement("span");
-    h.textContent=R[k].n.charAt(0).toUpperCase()+R[k].n.slice(1)+" · "+S[k]+" de "+n;
-    d.textContent=R[k].s;e.appendChild(h);e.appendChild(d);u.appendChild(e);
-  });
-  $("rx").textContent="Para seguir mirando: "+r.x;
   $("mail").href="mailto:info@paulagomis.com?subject="+encodeURIComponent("Quiero profundizar tras la reflexión sobre cómo me relaciono");
   show("result");window.scrollTo(0,0);
 }
-function begin(){i=0;S={a:0,b:0,d:0,c:0};P={a:[],b:[],d:[],c:[]};show("quiz");ask()}
+function begin(){i=0;S={a:0,b:0,d:0,c:0};show("quiz");ask()}
 $("start").onclick=begin;
 $("again").onclick=begin;
 </script>
