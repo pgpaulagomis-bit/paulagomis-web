@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>¿Cómo te relacionas? | Paula Gomis</title>
+<title>¿Qué historia te estás contando? | Paula Gomis</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Un pequeño test de 15 preguntas para reflexionar sobre tu forma de relacionarte.">
+<meta name="description" content="Un pequeño test de 10 preguntas para descubrir qué historia hay detrás de tu forma de relacionarte.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Source+Serif+4:wght@300;400&display=swap" rel="stylesheet">
@@ -46,6 +46,11 @@ p{margin:0 0 1.25rem}
 @media (hover:hover){#opts.ready .opt:hover{border-color:var(--accent);background:var(--mist)}}
 .count{font-size:.9rem;color:var(--muted);margin:0 0 .5rem}
 .lead{font-size:1.1rem}
+#rt{font-style:italic}
+.rl{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:500;margin:1.75rem 0 .35rem}
+.take{font:300 1.35rem/1.4 var(--serif);font-style:italic}
+.extra{border-left:2px solid var(--accent);padding-left:1rem;color:var(--muted)}
+#rb{margin-bottom:2rem}
 .note{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1.25rem;margin-top:2rem}
 .actions{display:flex;gap:.75rem;flex-wrap:wrap}
 [hidden]{display:none!important}
@@ -59,8 +64,8 @@ section{animation:fi .5s ease}
 <main class="wrap">
 
 <section id="intro">
-<h1>¿Cómo te relacionas?</h1>
-<p>Un pequeño espacio de reflexión sobre tu forma de relacionarte. Son 15 preguntas y no hay respuestas buenas ni malas: elige la que se parezca más a lo que haces, no a lo que te gustaría hacer.</p>
+<h1>¿Qué historia te estás contando?</h1>
+<p>Detrás de cómo reaccionas con las personas que te importan suele haber una historia que aprendiste hace tiempo. Son 10 situaciones concretas y no hay respuestas buenas ni malas. Elige la que se parezca más a lo que haces, no a lo que te gustaría hacer.</p>
 <p class="muted">Tus respuestas no se guardan ni se envían a ningún sitio.</p>
 <button class="btn" id="start" type="button">Empezar</button>
 </section>
@@ -75,39 +80,108 @@ section{animation:fi .5s ease}
 <section id="result" hidden>
 <img class="art" src="../img/banco-apaisado.jpg" alt="Acuarela de dos personas sentadas en un banco frente a un lago en un parque" width="1000" height="750">
 <h1 id="rt"></h1>
-<p class="lead" id="rd"></p>
+<div id="rb"></div>
 <div class="actions">
 <a class="btn" id="mail" href="#">Escríbeme</a>
 <button class="btn ghost" id="again" type="button">Volver a empezar</button>
 </div>
-<p class="note">Esta herramienta es solo una invitación a reflexionar. No es un test psicológico validado, ni un diagnóstico, ni sustituye la ayuda de un profesional de la psicología. Las tendencias pueden cambiar con el tiempo y según la relación.</p>
+<p class="note">Esta herramienta es solo una invitación a reflexionar. No es un test psicológico validado, ni un diagnóstico, ni sustituye la ayuda de un profesional de la psicología. Las historias pueden cambiar con el tiempo y según la relación.</p>
 </section>
 </main>
 
 <script>
 var Q=[
-{q:"Alguien importante para ti tarda horas en contestar a un mensaje…",a:"Miro el móvil varias veces y empiezo a pensar que he hecho algo mal.",b:"Ni me doy cuenta: prefiero no estar pendiente de eso.",d:"Me inquieta, y acabo diciéndome que mejor no esperar nada de nadie.",c:"Pienso que estará liado y sigo con lo mío."},
-{q:"Alguien te dice que quiere pasar más tiempo contigo y avanzar en la relación…",a:"Me ilusiona y quiero aún más, pero me preocupa que cambie de opinión.",b:"Me agobia un poco y noto ganas de frenar.",d:"Me ilusiona, pero me asusto y me entran ganas de alejarme.",c:"Me alegra y le cuento hasta dónde quiero avanzar yo."},
-{q:"En plena discusión con alguien cercano…",a:"Necesito resolverlo ya y acabo cediendo aunque no esté de acuerdo.",b:"Me callo o me voy hasta que se me pasa.",d:"Paso de querer arreglarlo enseguida a querer desaparecer.",c:"Explico mi punto de vista y escucho el suyo."},
-{q:"Cuando estás pasando un mal momento…",a:"Busco mucho apoyo y después dudo de si he molestado.",b:"Prefiero resolverlo solo: contarlo me incomoda.",d:"Quiero que me cuiden, pero me cuesta aceptar la ayuda cuando llega.",c:"Se lo cuento a alguien de confianza y dejo que me apoye."},
-{q:"Si la otra persona te dice que necesita un fin de semana para ella sola…",a:"Me pregunto si ya no le importo.",b:"Me alivia: así también tengo mi tiempo.",d:"Me siento rechazado y pienso que es mejor no encariñarme tanto.",c:"Lo veo normal y aprovecho para hacer mis planes."},
-{q:"Cuando necesitas algo de alguien cercano (tiempo, un gesto, una palabra)…",a:"Lo insinúo y espero que lo note, por miedo a que se aleje.",b:"No lo pido: me digo que tampoco lo necesito tanto.",d:"Unas veces lo pido con mucha intensidad y otras me callo y me arrepiento.",c:"Lo pido directamente y acepto que me digan «ahora no»."},
-{q:"Alguien cercano te hace una crítica que te duele…",a:"Le doy vueltas durante días y siento que le he fallado.",b:"Me pongo a la defensiva y le quito importancia.",d:"Me alejo para protegerme, esperando en secreto que venga a buscarme.",c:"Le pregunto qué quiso decir y lo hablamos."},
-{q:"Cuando estás con una persona que te importa, ¿cómo eres con ella?",a:"Me adapto tanto a lo que le gusta que a veces no sé qué quiero yo.",b:"Soy yo en lo cotidiano, pero lo más íntimo me lo guardo.",d:"Me abro mucho de golpe y después me arrepiento y me reservo.",c:"Soy igual que con mis amigos o conmigo mismo."},
-{q:"Alguien cercano tiene un mal día…",a:"Se me contagia su estado y me cuesta separar lo suyo de lo mío.",b:"No sé qué hacer con sus emociones, así que me aparto.",d:"Quiero estar a su lado, pero me bloqueo y no sé cómo.",c:"Le acompaño y le escucho, sin que su mal día pase a ser el mío."},
-{q:"Lo que más me inquieta del amor es…",a:"Que me dejen o que dejen de quererme.",b:"Perder mi libertad o tener que depender de alguien.",d:"Que quien más me importa acabe haciéndome daño.",c:"Que haya desencuentros, aunque confío en poder resolverlos."},
-{q:"Cuando una relación termina o se enfría…",a:"Me cuesta soltar y le doy vueltas durante mucho tiempo.",b:"Paso página enseguida y evito hablar de lo que sentí.",d:"Alterno entre querer volver y no querer verle nunca más.",c:"Me duele, lo hablo con alguien y poco a poco lo asimilo."},
-{q:"Si notas que una relación no te hace bien…",a:"Me quedo esperando que cambie, por miedo a quedarme sin esa persona.",b:"Me voy rápido sin mirar demasiado qué ha pasado.",d:"Dudo entre irme y quedarme, y mi decisión cambia de un día para otro.",c:"Lo hablo y, si nada cambia, tomo una decisión."},
-{q:"Cuando no estás en pareja…",a:"Siento que me falta algo y me cuesta estar a gusto conmigo.",b:"Estoy muy bien así y me cuesta imaginar compartir mi vida.",d:"Quiero a alguien a mi lado, pero algo en mí lo boicotea o lo evita.",c:"Estoy bien conmigo y abierto a conocer a alguien si surge."},
-{q:"Cuando alguien te demuestra mucho cariño…",a:"Quiero más y me preocupa que no dure.",b:"Me incomoda un poco y no sé qué hacer con ello.",d:"Me gusta, pero desconfío y me pregunto qué querrá.",c:"Lo disfruto y lo agradezco con naturalidad."},
-{q:"En el fondo, pienso que en una relación…",a:"Tengo que esforzarme mucho para que no se vayan.",b:"Es mejor no depender de nadie.",d:"Acercarse mucho acaba doliendo.",c:"Se puede confiar en el otro y seguir siendo uno mismo."}
+{q:"Tu pareja te dice que está molesta contigo. ¿Qué haces?",o:[
+ ["Intento arreglarlo enseguida, aunque no sepa bien qué he hecho","1"],
+ ["Pienso qué puedo hacer para compensarlo","4"],
+ ["Me cierro y pongo distancia","5"],
+ ["Le pregunto qué le ha molestado y lo hablamos con calma","s"]]},
+{q:"Estás pasando una mala época y alguien cercano te pregunta qué te pasa. ¿Qué haces?",o:[
+ ["«Nada, estoy bien», y ya lo resolveré yo","2"],
+ ["Pongo buena cara para que no se note","3"],
+ ["Me incomoda que se acerque tanto y cambio de tema","5"],
+ ["Le cuento cómo estoy y acepto que me apoye","s"]]},
+{q:"Alguien te pide un favor que no te apetece hacer. ¿Qué haces?",o:[
+ ["Lo hago aunque no me venga bien, hay que ayudar a los demás","1"],
+ ["Le ayudo, puedo hacerlo y estoy acostumbrado a tirar de todo","2"],
+ ["Lo hago, y además me esfuerzo para que quede perfecto","4"],
+ ["Si no me va bien, digo que no sin sentirme culpable","s"]]},
+{q:"Vuelves a casa después de una cena con amigos o con la familia. ¿Cómo te sientes?",o:[
+ ["Agotado, más de lo normal, como si parte de mi energía se hubiera quedado allí","3"],
+ ["Pensando si todos se lo han pasado bien y si he dicho algo fuera de lugar","1"],
+ ["Aliviado de volver a mi espacio, tanta cercanía me satura","5"],
+ ["Me siento bien, he pasado un buen rato","s"]]},
+{q:"Alguien te dice algo bonito sobre ti. ¿Qué te pasa por dentro?",o:[
+ ["Pienso: «si me conociera de verdad, no lo diría»","3"],
+ ["Siento que ahora tengo que estar a la altura","4"],
+ ["Desconfío un poco: ¿qué querrá de mí?","5"],
+ ["Me alegra y lo recibo, sin más","s"]]},
+{q:"En el trabajo vas desbordado y un compañero te dice: «Si quieres, me encargo yo de esa parte». ¿Qué haces?",o:[
+ ["«No hace falta, ya lo saco yo»","2"],
+ ["Me sabe mal cargarle con más trabajo y le digo que no se preocupe","1"],
+ ["Acepto, pero luego me siento en deuda hasta que se lo devuelvo","4"],
+ ["Acepto y se lo agradezco","s"]]},
+{q:"Alguien empieza a importarte de verdad. ¿Qué te pasa?",o:[
+ ["Me entra miedo y empiezo a fijarme en sus defectos","5"],
+ ["Intento enseñarle mi mejor versión para no decepcionarle","3"],
+ ["Me recuerdo que estoy bien solo y que no quiero depender de nadie","2"],
+ ["Me ilusiona y me dejo llevar, a ver qué pasa","s"]]},
+{q:"Cometes un error en el trabajo y te lo señalan. ¿Cómo reaccionas?",o:[
+ ["Pido perdón varias veces y procuro que nadie se quede molesto conmigo","1"],
+ ["Me preocupa qué pensarán ahora de mí","3"],
+ ["Le doy vueltas y siento que tengo que compensarlo con más esfuerzo","4"],
+ ["Lo reconozco, lo arreglo (si se puede) y sigo","s"]]},
+{q:"Tu pareja y tú queréis cosas muy distintas para las vacaciones. ¿Qué haces?",o:[
+ ["Cedo, me conformo con ver que el otro disfruta","1"],
+ ["Planteo hacer cada uno su parte por su cuenta, no necesito que coincidamos","2"],
+ ["Me agobia tener que negociar y me distancio un poco","5"],
+ ["Lo hablamos y buscamos algo que nos encaje a los dos","s"]]},
+{q:"Tienes un día entero libre, sin ningún plan. ¿Cómo lo vives?",o:[
+ ["Me siento culpable si no lo aprovecho para hacer algo útil","4"],
+ ["Lo paso solo y a mi aire, necesito desconectar de la gente","3"],
+ ["Aprovecho para resolver todo lo pendiente, que nadie lo va a hacer por mí","2"],
+ ["Lo disfruto, me escucho y hago lo que más me apetezca","s"]]}
 ];
-var R={"a": {"t": "Tu forma de vincularte se parece al apego ansioso", "d": "Quieres mucho y te entregas mucho, pero vives tus relaciones con una vigilancia de fondo: un silencio o un cambio de tono te hacen pensar que algo va mal, y sueles buscar el fallo en ti. Para no perder al otro, cedes, te adaptas y pides de forma indirecta. Debajo suele haber un miedo antiguo a no ser suficiente, y una necesidad muy legítima: sentir que te quieren tal como eres."}, "b": {"t": "Tu forma de vincularte se parece al apego evitativo", "d": "Valoras mucho tu independencia y la vives como una fortaleza, pero cuando una relación se vuelve más íntima, algo en ti busca espacio. Ante el conflicto o las emociones intensas, tiendes a apartarte o a quitarles importancia, y prefieres resolver lo tuyo sin ayuda. Debajo suele haber miedo a depender de alguien y que no esté, y una necesidad que cuesta reconocer: poder apoyarte en otra persona sin sentir que te pierdes."}, "d": {"t": "Tu forma de vincularte se parece al apego desorganizado", "d": "Deseas la intimidad con fuerza y, a la vez, te da miedo. Tus relaciones pueden vivirse como un tira y afloja: te acercas mucho y, cuando la otra persona llega, algo en ti se cierra o desconfía. Debajo suele haber un miedo profundo a que quien más te importa acabe haciéndote daño, y una necesidad muy clara: poder estar cerca de alguien y sentirte a salvo al mismo tiempo."}, "c": {"t": "Tu forma de vincularte se parece al apego seguro", "d": "En general te sientes a gusto con la intimidad y también con el espacio. Puedes pedir lo que necesitas, escuchar al otro en una discusión y aceptar un «ahora no» sin vivirlo como un rechazo. Eso no significa que no tengas miedos, sino que no suelen dirigir tus relaciones. Aun así, ciertas personas o momentos pueden despertar en ti patrones más inquietos o más distantes, y merece la pena conocerlos."}};
-var KEYS=["a","b","d","c"];
-var ORD=[["c","a","b","d"],["b","d","c","a"],["d","c","a","b"],["a","b","d","c"]];
-var i=0,S;
+var R={
+"1":{t:"«Si no complazco, me dejan»",
+ b:"No soy suficiente tal como soy, así que tengo que ser útil y agradable para que me quieran.",
+ n:"Dices que sí antes de pensar si quieres. Estás pendiente de que el otro esté bien y te cuesta saber qué quieres tú. Si alguien se enfada contigo, no te quedas tranquilo hasta arreglarlo.",
+ o:"Quizá aprendiste que el cariño llegaba cuando no dabas problemas, o viste en casa a alguien que se ponía siempre en segundo lugar.",
+ p:"¿Qué pasaría si un día dijeras «no» y nadie se fuera?",
+ m:"ceder para que el otro esté bien"},
+"2":{t:"«Tengo que poder solo»",
+ b:"Si pido ayuda, muestro debilidad. Si me muestro débil, soy vulnerable, y si soy vulnerable, me pueden hacer daño. Mi valor está en no necesitar a nadie.",
+ n:"Lo resuelves todo tú, te cuesta delegar y aceptar ayuda, y cuando estás mal te lo guardas hasta que ya lo has solucionado.",
+ o:"Quizá viste a tu madre o a tu padre sacarlo todo adelante sin quejarse, o aprendiste pronto que no había nadie disponible para sostenerte.",
+ p:"¿A quién le estás demostrando que puedes con todo?",
+ m:"cargar con todo sin pedir ayuda"},
+"3":{t:"«Si me muestro tal como soy, no les bastará»",
+ b:"No soy suficiente, así que tengo que ser de una forma determinada para que me acepten.",
+ n:"¿No te pasa que vuelves del trabajo, de quedar con amigos o de estar con la familia más agotado de lo normal? Puede ser porque has estado sosteniendo un personaje para encajar. Eres distinto según con quién estés y te cuesta saber cuál de todos eres tú.",
+ o:"Quizá sentiste que ciertas partes de ti no gustaban o no tenían sitio, y aprendiste a esconderlas.",
+ p:"¿Con quién puedes estar sin interpretar nada?",
+ m:"mostrar una versión de ti para encajar"},
+"4":{t:"«El amor hay que ganárselo»",
+ b:"No basta con ser yo. Tengo que hacer, lograr y demostrar para merecer que me quieran.",
+ n:"Te exiges mucho, te cuesta descansar sin sentirte culpable y en tus relaciones sientes que das más de lo que recibes, como si fuera el precio por quedarte.",
+ o:"Quizá el reconocimiento llegaba con las buenas notas, con portarte bien o con ser «el responsable».",
+ p:"Si mañana no hicieras nada especial, ¿seguirías mereciendo que te quieran?",
+ m:"sentir que tienes que merecerte las cosas"},
+"5":{t:"«Si me acerco demasiado, me harán daño»",
+ b:"Dejar que alguien entre trae sufrimiento.",
+ n:"Cuando una relación se vuelve íntima sientes ganas de alejarte. Buscas defectos, necesitas tu espacio o cortas antes de que te corten.",
+ o:"De una herida. Quizá viste en casa que mostrarse vulnerable salía caro, o en algún momento fuiste tú mismo, alguien se aprovechó y aquello marcó la regla de que acercarse duele.",
+ p:"¿Te estás protegiendo de esta persona o de lo que pasó con otra?",
+ m:"protegerte poniendo distancia"},
+"s":{t:"Tu historia está en equilibrio",
+ b:"Hay situaciones que te remueven, como a todos, pero en general procuras encontrar un equilibrio entre lo que necesitas tú y lo que necesita la otra persona.",
+ n:"Puedes poner límites sin sentir que pierdes a nadie y acercarte sin perderte.",
+ p:"¿En qué situaciones te cuesta más mantener ese equilibrio? Ahí puede haber algo que te apetezca mirar."}
+};
+var i=0,S,ORD;
 function $(id){return document.getElementById(id)}
 function show(id){["intro","quiz","result"].forEach(function(s){$(s).hidden=(s!==id)})}
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
 function ask(){
   var x=Q[i];
   $("prog").style.width=(i/Q.length*100)+"%";
@@ -116,22 +190,37 @@ function ask(){
   var box=$("opts");box.innerHTML="";
   box.classList.remove("ready");
   box.addEventListener("mousemove",function(){box.classList.add("ready")},{once:true});
-  ORD[i%4].forEach(function(k){
+  shuffle(x.o).forEach(function(op){
     var b=document.createElement("button");
-    b.type="button";b.className="opt";b.textContent=x[k];
-    b.onclick=function(){S[k]++;i++;if(i<Q.length){ask()}else{finish()}};
+    b.type="button";b.className="opt";b.textContent=op[0];
+    b.onclick=function(){S[op[1]]++;i++;if(i<Q.length){ask()}else{finish()}};
     box.appendChild(b);
   });
   $("q").focus();
 }
+function block(label,text){
+  if(!text)return "";
+  var p=document.createElement("p");p.textContent=text;
+  return '<p class="rl">'+label+'</p>'+p.outerHTML;
+}
 function finish(){
-  var ks=KEYS.slice().sort(function(p,q){return S[q]-S[p]});
-  var r=R[ks[0]];
-  $("rt").textContent=r.t;$("rd").textContent=r.d;
-  $("mail").href="mailto:info@paulagomis.com?subject="+encodeURIComponent("Quiero profundizar tras la reflexión sobre cómo me relaciono");
+  var ks=["1","2","3","4","5"].sort(function(a,b){return S[b]-S[a]});
+  var top=ks[0],c=S[top],key,extra="";
+  if(S.s>=6||c<3){key="s";if(c>=2){extra="Aun así, en algunas situaciones aparece algo de "+R[top].m+". Fíjate en qué momentos te pasa."}}
+  else{key=top;if(S[ks[1]]>=3){extra="También aparece con fuerza otra historia: "+R[ks[1]].t+"."}}
+  var r=R[key];
+  $("rt").textContent=r.t;
+  var h="";
+  if(key==="s"){h=block("",r.b)+block("",r.n)}
+  else{h=block("La creencia de fondo",r.b)+block("Cómo se nota en tu día a día",r.n)+block("De dónde puede venir",r.o)}
+  if(extra){var e=document.createElement("p");e.className="extra";e.textContent=extra;h+=e.outerHTML}
+  h+='<p class="rl">Para llevarte</p><p class="take"></p>';
+  $("rb").innerHTML=h;
+  $("rb").querySelector(".take").textContent=r.p;
+  $("mail").href="mailto:info@paulagomis.com?subject="+encodeURIComponent("He hecho el test y quiero profundizar");
   show("result");window.scrollTo(0,0);
 }
-function begin(){i=0;S={a:0,b:0,d:0,c:0};show("quiz");ask()}
+function begin(){i=0;S={"1":0,"2":0,"3":0,"4":0,"5":0,s:0};show("quiz");ask()}
 $("start").onclick=begin;
 $("again").onclick=begin;
 </script>
