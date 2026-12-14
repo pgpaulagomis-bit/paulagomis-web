@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300..400&family=DM+Sans:opsz,wght@9..40,400..500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f3f2ee;--sand:#ebe8e2;--ink:#1f2d26;--moss:#2f5b45;--deep:#1f3a2d;--on:#fff;--field:#8a918d;--card:#b4b8b5;--gutter:1.5rem;
+:root{--paper:#f3f2ee;--sand:#e7e1d5;--ink:#1f2d26;--moss:#2f5b45;--deep:#1f3a2d;--on:#fff;--field:#8a918d;--card:#b4b8b5;--gutter:1.5rem;
 --serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#161b18;--sand:#1d2320;--ink:#e6ebe7;--moss:#6c9c7f;--on:#0f1512;--field:#5c6a62;--card:#3a463f;color-scheme:dark}}
@@ -118,6 +118,7 @@ nav{display:flex;position:static;flex-direction:row;gap:2.5rem;padding:0;border:
 
 .quote{position:relative;margin-top:clamp(4rem,10vw,7rem);min-height:22rem;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;isolation:isolate}
 .quote img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.quote p{max-width:62rem!important;font-size:clamp(2rem,5.5vw,3.6rem)!important}
 .quote::before{content:"";position:absolute;inset:0;background:rgba(24,38,30,.38);z-index:-1}
 .quote img{object-position:center 70%}
 .hero .sub{margin-bottom:2rem}
@@ -125,7 +126,7 @@ nav{display:flex;position:static;flex-direction:row;gap:2.5rem;padding:0;border:
 #inicio .hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .quote p{font:300 clamp(1.7rem,5vw,3.2rem)/1.2 var(--serif);max-width:34rem;margin:0;padding:4rem var(--gutter);text-wrap:balance}
 .method-intro{font:300 clamp(1.25rem,2.2vw,1.7rem)/1.35 var(--serif);max-width:38rem;margin:0 0 2.5rem;text-wrap:pretty}
-.dark{--olive:#d5d8c1;--line:rgba(47,61,54,.35);background:var(--olive);color:var(--ink);padding-bottom:clamp(3.5rem,8vw,5.5rem)}
+.dark{--olive:#c9d0b0;--line:rgba(47,61,54,.35);background:var(--olive);color:var(--ink);padding-bottom:clamp(3.5rem,8vw,5.5rem)}
 .dark h2{color:var(--ink)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dark{--olive:#2a3127;--line:rgba(230,235,231,.35)}}
 :root[data-theme="dark"] .dark{--olive:#2a3127;--line:rgba(230,235,231,.35)}
@@ -217,18 +218,16 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 </div>
 </div></section>
 
-<div class="quote"><img src="img/atardecer.jpg" alt="" width="1774" height="887" loading="lazy"><p>Mirar hacia dentro para dejar de repetir la misma historia</p></div>
+<div class="quote"><img src="img/atardecer.jpg" alt="" width="1774" height="887" loading="lazy"><p>Si se repite, no es casualidad.</p></div>
 
 <section id="metodologia" class="dark"><div class="wrap">
 <h2>Mi metodología</h2>
-<p class="m-lead">Partimos de algo concreto que te pasa hoy y buscamos de dónde viene.</p>
 <ul class="m-cols">
-<li><h3>Empezamos por lo que vives</h3><p>Una discusión que acaba siempre igual, una escena que se repite con tu pareja, tu familia o en el trabajo, no saber decir que no. Trabajamos con situaciones reales, no con teoría.</p></li>
+<li><h3>Empezamos por lo que vives</h3><p>Partimos de una situación o una dinámica que se repite en tu día a día. Una discusión que acaba siempre igual, una escena que vuelve con tu pareja, tu familia o en el trabajo, no saber decir que no. Trabajamos con situaciones reales, no con teoría.</p></li>
 <li><h3>Buscamos el origen</h3><p>Detrás suele haber algo que aprendiste hace mucho, como «si no complazco, me dejan» o «si no me adapto al otro, la relación no se sostiene». Lo ponemos en palabras para que deje de actuar en silencio.</p></li>
 <li><h3>Lo hacemos consciente</h3><p>Cuando entiendes qué te mueve, deja de dirigirte en automático. El cambio no llega por forzarlo: llega porque ya no puedes dejar de verlo.</p></li>
 </ul>
 <p class="m-commit">Esto pide algo de ti: estar dispuesto a mirar y a dejar de sostener la historia que te hace sufrir.</p>
-<p class="m-note">Es un acompañamiento de autoconocimiento y gestión emocional. No sustituye la atención de un profesional de la psicología.</p>
 </div></section>
 
 <section id="como-trabajo"><div class="wrap">
