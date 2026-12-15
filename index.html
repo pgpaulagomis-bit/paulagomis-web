@@ -203,6 +203,25 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 #inicio.hero-full .pill:not(.solid){background:rgba(242,242,242,.55)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #inicio.hero-full .pill:not(.solid){background:rgba(22,27,24,.6);color:#9fc9b0;border-color:#9fc9b0}}
 @media (max-width:700px){#inicio.hero-full{background:url(img/sillones-movil.jpg) 50% 60%/cover no-repeat;min-height:calc(100vh - 64px + 6rem);min-height:calc(100svh - 64px + 6rem);align-items:flex-start;padding:16vh 0 0!important}}
+
+/* movimiento suave */
+#test.cta{margin-top:clamp(4rem,10vw,7rem)}
+.rv-on .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv-on .rv.in{opacity:1;transform:none}
+.rv-on .rv-d1{transition-delay:.12s}.rv-on .rv-d2{transition-delay:.24s}.rv-on .rv-d3{transition-delay:.36s}
+.pic{overflow:hidden}
+.about .pic{grid-area:pic;margin-bottom:1.35rem}.about .pic img{margin:0}
+@media (min-width:50rem){.about .pic{margin:0}.split .pic{height:100%}}
+.pic img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pic:hover img{transform:scale(1.03)}
+.m-cols li,.pillars li,.list li{transition:border-color .3s}
+.m-cols h3,.pillars h3,.list h3{transition:color .3s,transform .3s}
+.m-cols li:hover h3,.pillars li:hover h3,.list li:hover h3{color:var(--moss);transform:translateX(4px)}
+.pillars li:hover{border-color:var(--moss)}
+.hero>*{animation:sube 1.1s cubic-bezier(.2,.7,.2,1) both}
+.hero>:nth-child(2){animation-delay:.15s}.hero>:nth-child(3){animation-delay:.3s}
+@keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv-on .rv{opacity:1;transform:none}.hero>*{animation:none}.pic:hover img,.m-cols li:hover h3,.pillars li:hover h3,.list li:hover h3{transform:none}}
 </style>
 </head>
 <body>
@@ -224,7 +243,7 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 <section id="sobre-mi"><div class="wrap">
 <h2>Sobre mí</h2>
 <div class="about">
-<img src="img/paula.jpg" alt="Paula Gomis" width="1000" height="1333">
+<div class="pic"><img src="img/paula.jpg" alt="Paula Gomis" width="1000" height="1333"></div>
 <div class="txt">
 <p class="lead">Mi camino empezó con mis propias experiencias en las relaciones. Sentía un malestar interno y dejaba de ser yo. Fue entonces cuando me hice una pregunta. ¿Por qué escogemos a las personas que escogemos? Sabía que, si repetía el mismo tipo de relaciones, era por algo que había dentro de mí. Y que si miraba hacia ahí, y no hacia el otro, podía aprender a escoger de forma más consciente a personas que sí me hicieran bien.</p>
 <p class="lead">Esa búsqueda me llevó a mirar hacia dentro, a formarme en Bioneuroemoción y a profundizar en los estilos de apego y el trauma. Hoy acompaño a otras personas a hacer ese mismo recorrido, desde la escucha, el compromiso con el cambio y el respeto por la historia única de cada persona.</p>
@@ -232,7 +251,12 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 </div>
 </div></section>
 
-<div class="quote"><img src="img/atardecer.jpg" alt="" width="1774" height="887" loading="lazy"><p>Si se repite, no es casualidad.</p></div>
+<section id="test" class="cta"><div class="wrap">
+<p class="kicker">Test · 3 minutos</p>
+<h2>¿Qué historia te estás contando?</h2>
+<p class="lead">Diez situaciones concretas para descubrir qué hay detrás de tu forma de relacionarte.</p>
+<a class="pill light" href="test/">Hacer el test</a>
+</div></section>
 
 <section id="metodologia" class="dark"><div class="wrap">
 <h2>Mi metodología</h2>
@@ -256,7 +280,7 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 <section id="acompanamiento" class="band"><div class="wrap">
 <h2>En qué te acompaño</h2>
 <div class="split">
-<img src="img/acompanamiento-zoom.jpg" alt="Personas sentadas en círculo conversando" width="760" height="1013">
+<div class="pic"><img src="img/acompanamiento-zoom.jpg" alt="Personas sentadas en círculo conversando" width="760" height="1013"></div>
 <ul class="pillars">
 <li><h3>Tu forma de relacionarte</h3><p>En pareja, en familia o con amistades: qué se repite en tus vínculos y qué hay detrás.</p></li>
 <li><h3>Situaciones que te generan malestar</h3><p>Una discusión que no sabes cómo parar, una decisión que no consigues tomar, sentirte mal después de estar con alguien.</p></li>
@@ -264,13 +288,6 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 <li><h3>Tu historia personal</h3><p>Cómo aprendiste a relacionarte de pequeño, con tu familia, y cómo eso sigue influyendo hoy.</p></li>
 </ul>
 </div>
-</div></section>
-
-<section id="test" class="cta"><div class="wrap">
-<p class="kicker">Test · 3 minutos</p>
-<h2>¿Qué historia te estás contando?</h2>
-<p class="lead">Diez situaciones concretas para descubrir qué hay detrás de tu forma de relacionarte.</p>
-<a class="pill light" href="test/">Hacer el test</a>
 </div></section>
 
 <section id="preguntas"><div class="wrap">
@@ -326,6 +343,13 @@ document.getElementById('f').addEventListener('submit',function(e){
     .catch(function(){m.textContent='No se ha podido enviar. Puedes escribirme directamente a info@paulagomis.com.'})
     .then(function(){btn.disabled=false});
 });
+var rvs=document.querySelectorAll('section h2,.about .pic,.about .txt,.m-cols li,.m-commit,.list li,.split .pic,.pillars li,.cta .kicker,.cta .lead,.cta .pill,details,.contact form,.contact>div');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('rv-on');
+  rvs.forEach(function(el){el.classList.add('rv');var k=el.parentNode;var n=Array.prototype.indexOf.call(k.children,el)%4;if(n)el.classList.add('rv-d'+n)});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  rvs.forEach(function(el){io.observe(el)});
+}
 var fab=document.querySelector('.fab');
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){fab.classList.toggle('off',e.isIntersecting)})}).observe(document.getElementById('contacto'))}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
