@@ -225,6 +225,18 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 .hero>:nth-child(2){animation-delay:.15s}.hero>:nth-child(3){animation-delay:.3s}
 @keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rv-on .rv{opacity:1;transform:none}.hero>*{animation:none}.pic:hover img,.m-cols li:hover,.pillars li:hover h3,.list li:hover h3{transform:none}}
+
+/* detalles que aparecen al pasar el ratón */
+figure.pic{margin:0;position:relative}
+.cap figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1.4rem 1.2rem;font-size:.85rem;line-height:1.5;letter-spacing:.02em;color:#f3f2ee;background:linear-gradient(to top,rgba(31,58,45,.88),rgba(31,58,45,0));opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.cap:hover figcaption,.cap:focus-within figcaption{opacity:1;transform:none}
+.m-q{font:italic 300 1.15rem/1.35 var(--serif)!important;color:var(--moss);max-height:0;opacity:0;overflow:hidden;margin:0!important;transition:max-height .5s ease,opacity .5s ease,margin .5s ease}
+.m-cols li:hover .m-q{max-height:4rem;opacity:1;margin-top:1.1rem!important}
+.p-go{display:inline-block;margin-top:.9rem;font-size:.92rem;color:var(--moss);text-decoration:none;opacity:0;transform:translateX(-6px);transition:opacity .4s ease,transform .4s ease}
+.p-go span{display:inline-block;transition:transform .3s}
+.pillars li:hover .p-go,.p-go:focus{opacity:1;transform:none}
+.p-go:hover span{transform:translateX(4px)}
+@media (hover:none){.cap figcaption{opacity:1;transform:none}.m-q{max-height:none;opacity:1;margin-top:1.1rem!important}.p-go{display:none}}
 </style>
 </head>
 <body>
@@ -246,7 +258,7 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 <section id="sobre-mi"><div class="wrap">
 <h2>Sobre mí</h2>
 <div class="about">
-<div class="pic"><img src="img/paula.jpg" alt="Paula Gomis" width="1000" height="1333"></div>
+<figure class="pic cap"><img src="img/paula.jpg" alt="Paula Gomis" width="1000" height="1333"><figcaption>Formación en Apego y Trauma · Instituto MIA<br>Máster en Bioneuroemoción</figcaption></figure>
 <div class="txt">
 <p class="lead">Mi camino empezó con mis propias experiencias en las relaciones. Sentía un malestar interno y dejaba de ser yo. Fue entonces cuando me hice una pregunta. ¿Por qué escogemos a las personas que escogemos? Sabía que, si repetía el mismo tipo de relaciones, era por algo que había dentro de mí. Y que si miraba hacia ahí, y no hacia el otro, podía aprender a escoger de forma más consciente a personas que sí me hicieran bien.</p>
 <p class="lead">Esa búsqueda me llevó a mirar hacia dentro, a formarme en Bioneuroemoción y a profundizar en los estilos de apego y el trauma. Hoy acompaño a otras personas a hacer ese mismo recorrido, desde la escucha, el compromiso con el cambio y el respeto por la historia única de cada persona.</p>
@@ -264,9 +276,9 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 <section id="metodologia"><div class="wrap">
 <h2>Mi metodología</h2>
 <ul class="m-cols">
-<li><h3>Empezamos por lo que vives</h3><p>Partimos de una situación o una dinámica que se repite en tu día a día. Una discusión que acaba siempre igual, una escena que vuelve con tu pareja, tu familia o en el trabajo, no saber decir que no. Trabajamos con situaciones reales, no con teoría.</p></li>
-<li><h3>Buscamos el origen</h3><p>Detrás suele haber algo que aprendiste hace mucho, como «si no complazco, me dejan» o «si no me adapto al otro, la relación no se sostiene». Lo ponemos en palabras para que deje de actuar en silencio.</p></li>
-<li><h3>Lo hacemos consciente</h3><p>Cuando entiendes qué te mueve, deja de dirigirte en automático. El cambio no llega por forzarlo: llega porque ya no puedes dejar de verlo.</p></li>
+<li><h3>Empezamos por lo que vives</h3><p>Partimos de una situación o una dinámica que se repite en tu día a día. Una discusión que acaba siempre igual, una escena que vuelve con tu pareja, tu familia o en el trabajo, no saber decir que no. Trabajamos con situaciones reales, no con teoría.</p><p class="m-q">¿Qué escena se repite en tu vida?</p></li>
+<li><h3>Buscamos el origen</h3><p>Detrás suele haber algo que aprendiste hace mucho, como «si no complazco, me dejan» o «si no me adapto al otro, la relación no se sostiene». Lo ponemos en palabras para que deje de actuar en silencio.</p><p class="m-q">¿Dónde aprendiste a reaccionar así?</p></li>
+<li><h3>Lo hacemos consciente</h3><p>Cuando entiendes qué te mueve, deja de dirigirte en automático. El cambio no llega por forzarlo: llega porque ya no puedes dejar de verlo.</p><p class="m-q">¿Qué cambia cuando por fin lo ves?</p></li>
 </ul>
 <p class="m-commit">Esto pide algo de ti: estar dispuesto a mirar y a dejar de sostener la historia que te hace sufrir.</p>
 </div></section>
@@ -285,10 +297,10 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 <div class="split">
 <div class="pic"><img src="img/acompanamiento-zoom.jpg" alt="Personas sentadas en círculo conversando" width="760" height="1013"></div>
 <ul class="pillars">
-<li><h3>Tu forma de relacionarte</h3><p>En pareja, en familia o con amistades: qué se repite en tus vínculos y qué hay detrás.</p></li>
-<li><h3>Situaciones que te generan malestar</h3><p>Una discusión que no sabes cómo parar, una decisión que no consigues tomar, sentirte mal después de estar con alguien.</p></li>
-<li><h3>Creencias y patrones</h3><p>Ideas que das por ciertas sobre ti y los demás, como «no soy suficiente» o «pedir ayuda es molestar», y cómo condicionan lo que haces.</p></li>
-<li><h3>Tu historia personal</h3><p>Cómo aprendiste a relacionarte de pequeño, con tu familia, y cómo eso sigue influyendo hoy.</p></li>
+<li><h3>Tu forma de relacionarte</h3><p>En pareja, en familia o con amistades: qué se repite en tus vínculos y qué hay detrás.</p><a class="p-go" href="#contacto">¿Te reconoces? Escríbeme <span aria-hidden="true">→</span></a></li>
+<li><h3>Situaciones que te generan malestar</h3><p>Una discusión que no sabes cómo parar, una decisión que no consigues tomar, sentirte mal después de estar con alguien.</p><a class="p-go" href="#contacto">¿Te reconoces? Escríbeme <span aria-hidden="true">→</span></a></li>
+<li><h3>Creencias y patrones</h3><p>Ideas que das por ciertas sobre ti y los demás, como «no soy suficiente» o «pedir ayuda es molestar», y cómo condicionan lo que haces.</p><a class="p-go" href="#contacto">¿Te reconoces? Escríbeme <span aria-hidden="true">→</span></a></li>
+<li><h3>Tu historia personal</h3><p>Cómo aprendiste a relacionarte de pequeño, con tu familia, y cómo eso sigue influyendo hoy.</p><a class="p-go" href="#contacto">¿Te reconoces? Escríbeme <span aria-hidden="true">→</span></a></li>
 </ul>
 </div>
 </div></section>
