@@ -146,7 +146,10 @@ nav{display:flex;position:static;flex-direction:row;gap:2.5rem;padding:0;border:
 :root[data-theme="dark"] .dark{--olive:#2a3127;--line:rgba(230,235,231,.35)}
 .m-lead{font:300 clamp(1.45rem,3.2vw,2.3rem)/1.3 var(--serif);max-width:44rem;margin:0 0 3rem;text-wrap:balance}
 .m-cols{list-style:none;margin:0;padding:0;display:grid}
-.m-cols li{padding:1.75rem 0;border-top:1px solid var(--line)}
+.m-cols{gap:1.25rem}
+.m-cols li{padding:2rem 1.75rem 2.1rem;background:var(--sand);border-radius:1.75rem;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.m-cols li:hover,.rv-on .m-cols li.rv.in:hover{transform:translateY(-4px)}
+.m-num{display:block;font:400 .8rem/1 var(--sans);letter-spacing:.14em;color:var(--moss);margin-bottom:1.1rem}
 .m-cols h3{font-size:clamp(1.3rem,3vw,1.6rem);line-height:1.2;margin:0 0 .6rem}
 .m-cols p{margin:0;max-width:30rem;text-wrap:pretty}
 .m-commit{font:300 clamp(1.2rem,2.4vw,1.6rem)/1.35 var(--serif);font-style:italic;max-width:40rem;margin:3rem 0 0;text-wrap:balance}
@@ -184,8 +187,8 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 .foot nav{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;gap:.5rem 1.5rem;padding:0;border:0;background:none;font-size:.9rem}
 @media (min-width:50rem){
 .pillars{grid-template-columns:1fr 1fr;column-gap:4rem}
-.m-cols{grid-template-columns:repeat(3,1fr);column-gap:3rem}
-.m-cols li{padding:1.75rem 0 0}
+.m-cols{grid-template-columns:repeat(3,1fr);column-gap:1.5rem}
+.m-cols li{padding:2.25rem 2rem 2.4rem}
 .m-cols h3{min-height:2.5em}
 .method{display:grid;grid-template-columns:.9fr 1.1fr;column-gap:4rem;align-items:start}
 .method h2{padding-inline:0;margin-bottom:1.5rem}
@@ -206,7 +209,7 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 
 /* movimiento suave */
 #test.cta{margin-top:clamp(4rem,10vw,7rem)}
-.rv-on .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv-on .rv{opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv-on .rv.in{opacity:1;transform:none}
 .rv-on .rv-d1{transition-delay:.12s}.rv-on .rv-d2{transition-delay:.24s}.rv-on .rv-d3{transition-delay:.36s}
 .pic{overflow:hidden}
@@ -214,14 +217,14 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 @media (min-width:50rem){.about .pic{margin:0}.split .pic{height:100%}}
 .pic img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .pic:hover img{transform:scale(1.03)}
-.m-cols li,.pillars li,.list li{transition:border-color .3s}
+.pillars li,.list li{transition:border-color .3s}
 .m-cols h3,.pillars h3,.list h3{transition:color .3s,transform .3s}
-.m-cols li:hover h3,.pillars li:hover h3,.list li:hover h3{color:var(--moss);transform:translateX(4px)}
+.pillars li:hover h3,.list li:hover h3{color:var(--moss);transform:translateX(4px)}
 .pillars li:hover{border-color:var(--moss)}
 .hero>*{animation:sube 1.1s cubic-bezier(.2,.7,.2,1) both}
 .hero>:nth-child(2){animation-delay:.15s}.hero>:nth-child(3){animation-delay:.3s}
 @keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.rv-on .rv{opacity:1;transform:none}.hero>*{animation:none}.pic:hover img,.m-cols li:hover h3,.pillars li:hover h3,.list li:hover h3{transform:none}}
+@media (prefers-reduced-motion:reduce){.rv-on .rv{opacity:1;transform:none}.hero>*{animation:none}.pic:hover img,.m-cols li:hover,.pillars li:hover h3,.list li:hover h3{transform:none}}
 </style>
 </head>
 <body>
@@ -258,7 +261,7 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 <a class="pill light" href="test/">Hacer el test</a>
 </div></section>
 
-<section id="metodologia" class="dark"><div class="wrap">
+<section id="metodologia"><div class="wrap">
 <h2>Mi metodología</h2>
 <ul class="m-cols">
 <li><h3>Empezamos por lo que vives</h3><p>Partimos de una situación o una dinámica que se repite en tu día a día. Una discusión que acaba siempre igual, una escena que vuelve con tu pareja, tu familia o en el trabajo, no saber decir que no. Trabajamos con situaciones reales, no con teoría.</p></li>
@@ -347,7 +350,7 @@ var rvs=document.querySelectorAll('section h2,.about .pic,.about .txt,.m-cols li
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.documentElement.classList.add('rv-on');
   rvs.forEach(function(el){el.classList.add('rv');var k=el.parentNode;var n=Array.prototype.indexOf.call(k.children,el)%4;if(n)el.classList.add('rv-d'+n)});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px 6% 0px'});
   rvs.forEach(function(el){io.observe(el)});
 }
 var fab=document.querySelector('.fab');
