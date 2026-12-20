@@ -210,6 +210,8 @@ details p{margin:0 0 1.5rem;max-width:36rem;text-wrap:pretty}
 /* movimiento suave */
 #test.cta{margin-top:clamp(4rem,10vw,7rem)}
 .band+#test.cta{margin-top:0}
+#preguntas.band h2{padding-inline:0}
+#preguntas .faq details{border-color:var(--ink)}
 .rv-on .rv{opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv-on .rv.in{opacity:1;transform:none}
 .rv-on .rv-d1{transition-delay:.12s}.rv-on .rv-d2{transition-delay:.24s}.rv-on .rv-d3{transition-delay:.36s}
@@ -372,7 +374,7 @@ body.menu-on .fab{opacity:0;visibility:hidden}
 <p class="m-commit">Esto pide algo de ti: ganas de mirar y de dejar de sostener la historia que te hace sufrir.</p>
 </div></section>
 
-<section id="preguntas"><div class="wrap">
+<section id="preguntas" class="band"><div class="wrap">
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
 <details><summary>¿Es terapia psicológica?</summary><p>No. Es un acompañamiento de autoconocimiento y gestión emocional, y no sustituye la atención de un psicólogo o psiquiatra. Si lo que necesitas es ese apoyo, te lo diré con total sinceridad y te orientaré.</p></details>
