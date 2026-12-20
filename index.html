@@ -17,7 +17,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Paula Gomis","url":"https://paulagomis.com/","email":"info@paulagomis.com","image":"https://paulagomis.com/img/paula.jpg","description":"Sesiones de acompañamiento individual online en autoconocimiento, relaciones, estilos de apego y patrones que se repiten.","areaServed":"ES","availableLanguage":"es","founder":{"@type":"Person","name":"Paula Gomis","url":"https://paulagomis.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Paula Gomis","url":"https://paulagomis.com/","email":"info@paulagomis.com","image":"https://paulagomis.com/img/compartir.jpg","description":"Sesiones de acompañamiento individual online en autoconocimiento, relaciones, estilos de apego y patrones que se repiten.","areaServed":"ES","availableLanguage":"es","founder":{"@type":"Person","name":"Paula Gomis","url":"https://paulagomis.com/"}}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -232,7 +232,7 @@ figure.pic{margin:0;position:relative}
 .cap:hover figcaption,.cap:focus-within figcaption{opacity:1;transform:none}
 .m-q{font:italic 300 1.15rem/1.35 var(--serif)!important;color:var(--moss);max-height:0;opacity:0;overflow:hidden;margin:0!important;transition:max-height .5s ease,opacity .5s ease,margin .5s ease}
 .m-cols li:hover .m-q{max-height:4rem;opacity:1;margin-top:1.1rem!important}
-@media (hover:none){.cap figcaption{opacity:1;transform:none}.m-q{max-height:none;opacity:1;margin-top:1.1rem!important}
+@media (hover:none){.cap figcaption{opacity:1;transform:none}.m-q{max-height:none;opacity:1;margin-top:1.1rem!important}}
 /* menú móvil a pantalla completa */
 .menu{position:relative;z-index:9;width:2.9rem;height:2.9rem;padding:0}
 .menu .ln{position:absolute;left:.4rem;right:.4rem;height:1.5px;background:currentColor;transition:transform .45s cubic-bezier(.2,.7,.2,1),top .45s cubic-bezier(.2,.7,.2,1)}
@@ -258,6 +258,36 @@ figure.pic{margin:0;position:relative}
 body.menu-on{overflow:hidden}
 body.menu-on .fab{opacity:0;visibility:hidden}
 }
+
+/* Sobre mí sin foto: tarjeta con la pregunta y formación visible */
+.av{grid-area:pic;position:relative;margin:0 0 2.5rem;background:var(--sand);border-radius:1.75rem;overflow:hidden;min-height:24rem;display:flex;align-items:flex-end;isolation:isolate}
+.av-rings{position:absolute;width:150%;height:auto;right:-62%;top:-48%;z-index:-1;fill:none;stroke:var(--moss);stroke-width:.8;opacity:.55}
+.av-rings circle{stroke-dasharray:1200;stroke-dashoffset:0;transform-origin:200px 200px;animation:respira 9s ease-in-out infinite}
+.av-rings circle:nth-child(2){animation-delay:-2.2s;opacity:.8}.av-rings circle:nth-child(3){animation-delay:-4.4s;opacity:.6}.av-rings circle:nth-child(4){animation-delay:-6.6s;opacity:.4}
+@keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.rv-on .av.rv .av-rings circle{stroke-dashoffset:1200;transition:stroke-dashoffset 2.6s cubic-bezier(.4,.1,.2,1)}
+.rv-on .av.rv .av-rings circle:nth-child(2){transition-delay:.25s}.rv-on .av.rv .av-rings circle:nth-child(3){transition-delay:.5s}.rv-on .av.rv .av-rings circle:nth-child(4){transition-delay:.75s}
+.rv-on .av.rv.in .av-rings circle{stroke-dashoffset:0}
+.av-q{padding:2.25rem 1.75rem 2.25rem;display:block}
+.av-k{display:block;font:400 .78rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--moss);margin-bottom:1.1rem}
+.av-t{display:block;font:italic 300 clamp(1.85rem,6.4vw,2.9rem)/1.15 var(--serif);color:var(--ink);text-wrap:balance;max-width:15ch}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:1;margin:0;aspect-ratio:auto}
+.av.con-foto .av-rings,.av.con-foto .av-q{display:none}
+.formacion{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--ink)}
+.f-k{font:400 .78rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--moss);margin:0 0 1.25rem}
+.formacion ul{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem}
+.formacion li{display:flex;flex-direction:column;gap:.25rem;padding-left:1.1rem;border-left:1.5px solid var(--moss)}
+.f-t{font:400 clamp(1.15rem,2vw,1.35rem)/1.25 var(--serif)}
+.f-s{font-size:.92rem;opacity:.75}
+.eco{font-style:italic;color:var(--moss)}
+@media (min-width:50rem){
+.about{grid-template-columns:.85fr 1.15fr;column-gap:4.5rem}
+.av{margin:0;position:sticky;top:6rem;aspect-ratio:4/5;min-height:0}
+.av-q{padding:2.75rem 2.5rem}
+.av-t{font-size:clamp(2.2rem,3.4vw,3.1rem)}
+.formacion ul{grid-template-columns:1fr 1fr;column-gap:2rem}
+}
+@media (prefers-reduced-motion:reduce){.av-rings circle{animation:none}.rv-on .av.rv .av-rings circle{stroke-dashoffset:0;transition:none}}
 </style>
 </head>
 <body>
@@ -279,10 +309,21 @@ body.menu-on .fab{opacity:0;visibility:hidden}
 <section id="sobre-mi"><div class="wrap">
 <h2>Sobre mí</h2>
 <div class="about">
-<figure class="pic cap"><img src="img/paula.jpg" alt="Paula Gomis" width="1000" height="1333"><figcaption>Formación en Apego y Trauma · Instituto MIA<br>Máster en Bioneuroemoción</figcaption></figure>
+<!-- Hueco de la foto: cuando haya foto real, añadir dentro de la figure <img src="img/paula.jpg" alt="Paula Gomis" width="1000" height="1250"> y la clase "con-foto" en la figure. La foto tapa la tarjeta. -->
+<figure class="av" aria-label="La pregunta de la que parte mi trabajo">
+<svg class="av-rings" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="180"/></svg>
+<figcaption class="av-q"><span class="av-k">La pregunta de la que parte todo</span><span class="av-t">¿Por qué escogemos a las personas que escogemos?</span></figcaption>
+</figure>
 <div class="txt">
-<p class="lead">Mi camino empezó con mis propias experiencias en las relaciones. Sentía un malestar interno y dejaba de ser yo. Fue entonces cuando me hice una pregunta. ¿Por qué escogemos a las personas que escogemos? Sabía que, si repetía el mismo tipo de relaciones, era por algo que había dentro de mí. Y que si miraba hacia ahí, y no hacia el otro, podía aprender a escoger de forma más consciente a personas que sí me hicieran bien.</p>
+<p class="lead">Mi camino empezó con mis propias experiencias en las relaciones. Sentía un malestar interno y dejaba de ser yo. Fue entonces cuando me hice una pregunta. <em class="eco">¿Por qué escogemos a las personas que escogemos?</em> Sabía que, si repetía el mismo tipo de relaciones, era por algo que había dentro de mí. Y que si miraba hacia ahí, y no hacia el otro, podía aprender a escoger de forma más consciente a personas que sí me hicieran bien.</p>
 <p class="lead">Esa búsqueda me llevó a mirar hacia dentro, a formarme en Bioneuroemoción y a profundizar en los estilos de apego y el trauma. Hoy acompaño a otras personas a hacer ese mismo recorrido, desde la escucha, el compromiso con el cambio y el respeto por la historia única de cada persona.</p>
+<div class="formacion">
+<p class="f-k">Formación</p>
+<ul>
+<li><span class="f-t">Bioneuroemoción</span><span class="f-s">Máster</span></li>
+<li><span class="f-t">Apego y Trauma</span><span class="f-s">Formación · Instituto MIA</span></li>
+</ul>
+</div>
 </div>
 </div>
 </div></section>
@@ -381,7 +422,7 @@ document.getElementById('f').addEventListener('submit',function(e){
     .catch(function(){m.textContent='No se ha podido enviar. Puedes escribirme directamente a info@paulagomis.com.'})
     .then(function(){btn.disabled=false});
 });
-var rvs=document.querySelectorAll('section h2,.about .pic,.about .txt,.m-cols li,.m-commit,.list li,.split .pic,.pillars li,.cta .kicker,.cta .lead,.cta .pill,details,.contact form,.contact>div');
+var rvs=document.querySelectorAll('section h2,.about .pic,.about .av,.about .txt,.formacion,.m-cols li,.m-commit,.list li,.split .pic,.pillars li,.cta .kicker,.cta .lead,.cta .pill,details,.contact form,.contact>div');
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.documentElement.classList.add('rv-on');
   rvs.forEach(function(el){el.classList.add('rv');var k=el.parentNode;var n=Array.prototype.indexOf.call(k.children,el)%4;if(n)el.classList.add('rv-d'+n)});
